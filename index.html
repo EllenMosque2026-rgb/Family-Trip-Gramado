@@ -9,282 +9,371 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f6f3ee;--card:#fff;--tx:#1f2a24;--mu:#66726a;--ac:#b5382f;--ac2:#2f6b4f;--bd:#e3ddd2;--chip:#ece6da;--gold:#ffd36b}
-@media (prefers-color-scheme:dark){:root{--bg:#121b17;--card:#1c2822;--tx:#eef2ee;--mu:#9fb0a5;--ac:#ef7b6f;--ac2:#4f9c78;--bd:#2c3b33;--chip:#283830;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
-header{background:linear-gradient(180deg,#1f5a43,#123a2b);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;gap:12px;align-items:center}
-header img{width:46px;height:46px;border-radius:12px}
-header h1{margin:0;font-size:20px;line-height:1.1}header small{color:#cfe3d8}
-h2{font-size:18px;margin:18px 0 8px}h3{margin:0;font-size:16px}
-main{max-width:720px;margin:auto;padding:0 16px}
-.tab{display:none}.tab.on{display:block}
+:root{--bg:#f4f1ea;--card:#fff;--tx:#1d2923;--mu:#68756d;--ac:#b5382f;--gr:#2f6b4f;--bd:#e6e0d4;--chip:#ece6da;--gold:#ffd36b;--sh:0 4px 18px #1d29230f}
+@media (prefers-color-scheme:dark){:root{--bg:#101915;--card:#1b2822;--tx:#eef2ee;--mu:#9fb0a5;--ac:#ef7b6f;--gr:#4f9c78;--bd:#2b3a32;--chip:#27372f;--sh:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+header{background:linear-gradient(135deg,#1f5a43,#0f3024);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:15}
+header img{width:42px;height:42px;border-radius:11px}
+header h1{margin:0;font-size:19px;line-height:1.1}header small{color:#cfe3d8}
+h2{font-size:19px;margin:20px 0 8px}h3{margin:0;font-size:16px}p{margin:0}
+main{max-width:720px;margin:auto;padding:0 14px}
+.tab{display:none}.tab.on{display:block;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
-nav button{flex:1;border:0;background:none;color:var(--mu);padding:7px 0;font-size:10px;cursor:pointer}
-nav button span{display:block;font-size:19px}nav button.on{color:var(--ac);font-weight:700}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
-.xmas{background:linear-gradient(135deg,#7c1f1a,#b5382f);color:#fff;border:0}.xmas .b em{color:#ffd9d4}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:8px 0 6px;font-size:10.5px;cursor:pointer}
+nav button .i{display:block;margin:0 auto 2px;font-size:22px}nav button.on{color:var(--ac);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:var(--sh)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{border:0;background:var(--chip);color:var(--tx);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}
-.chip.on{background:var(--ac2);color:#fff}
-.wx{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.wx div{min-width:78px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 4px;font-size:13px}
-.wx b{display:block;font-size:12px;color:var(--mu);font-weight:500}.wx i{font-style:normal;font-size:26px;display:block}
-.wx .rain{border-color:var(--ac)}
-a.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px;text-decoration:none;cursor:pointer}
-a.btn.alt,button.alt{background:var(--ac2)}
-button.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer}
-input[type=date]{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
-label{font-size:14px;color:var(--mu)}
+.chip{border:0;background:var(--chip);color:var(--tx);border-radius:99px;padding:7px 13px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--gr);color:#fff}
+.btn{display:inline-flex;gap:6px;align-items:center;background:var(--ac);color:#fff;border:0;border-radius:11px;padding:8px 14px;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.g{background:var(--gr)}.btn.s{padding:6px 10px;font-size:13px}
+input,select,textarea{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);max-width:100%}
+textarea{width:100%;min-height:70px}
 .tag{font-size:12px;background:var(--chip);border-radius:6px;padding:2px 7px;color:var(--mu)}
 .b{margin:4px 0;font-size:15px}.b em{font-style:normal;color:var(--mu);font-size:13px;display:inline-block;min-width:52px}
-.kid{background:var(--chip);border-radius:8px;padding:6px 9px;font-size:14px;margin-top:6px}
-.note{font-size:12px;color:var(--mu)}
-svg,iframe{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:14px}
-svg{height:auto}iframe{height:340px}
-.pt{cursor:pointer}
-#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#1f5a43,#0c261c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
+.kid{background:var(--chip);border-radius:9px;padding:6px 10px;font-size:14px;margin-top:6px}
+.note{font-size:12px;color:var(--mu);margin-top:6px}
+.hero{background:linear-gradient(135deg,#1f5a43,#0f3024);color:#fff;border-radius:20px;padding:18px;margin:14px 0;position:relative;overflow:hidden}
+.hero h2{margin:0 0 4px;font-size:24px}.hero p{color:#cfe3d8}
+.hero .big{position:absolute;right:-10px;bottom:-14px;font-size:110px;opacity:.12}
+.pill{background:#ffffff22;border-radius:99px;padding:5px 11px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 4px;text-align:center;font-size:12.5px;cursor:pointer;color:var(--tx);box-shadow:var(--sh)}
+.q .i{display:block;margin:0 auto 6px;font-size:26px;color:var(--ac)}
+.wx{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.wx div{min-width:76px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 4px;font-size:13px}
+.wx b{display:block;font-size:12px;color:var(--mu);font-weight:500}.wx s{text-decoration:none;font-size:26px;display:block}.wx .rain{border-color:var(--ac)}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin:12px 0;overflow:hidden;box-shadow:var(--sh)}
+.ph{aspect-ratio:16/8;background:linear-gradient(135deg,var(--g1,#2f6b4f),var(--g2,#173f2e)) center/cover;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
+.ph.short{aspect-ratio:16/6;border-radius:12px;margin:8px 0}
+.ph .big{font-size:54px;opacity:.55}.ph.on .big{display:none}
+.ph .ic{position:absolute;left:10px;bottom:10px;background:#000a;border-radius:99px;padding:4px 10px;font-size:12px;display:flex;gap:5px;align-items:center}
+.fav{position:absolute;right:10px;top:10px;background:#000a;border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.fav.on{color:#ff6b6b}.fav.on .i{fill:#ff6b6b}
+.pb{padding:10px 14px 14px}.pb .row{margin:6px 0}
+.xm{background:linear-gradient(160deg,#6e1713,#b5382f);color:#fff;border-radius:20px;padding:18px;margin:14px 0;text-align:center;position:relative;overflow:hidden}
+.xm h2{margin:6px 0 2px;font-size:26px}.xm p{color:#ffd9d4}
+.lights{display:flex;justify-content:space-between;margin:-4px -4px 8px}
+.lights span{width:10px;height:10px;border-radius:50%;animation:tw 1.6s infinite}
+.lights span:nth-child(3n){background:#ffd36b}.lights span:nth-child(3n+1){background:#7dffb0;animation-delay:.5s}.lights span:nth-child(3n+2){background:#ff8a80;animation-delay:1s}
+@keyframes tw{50%{opacity:.25}}
+.cnt{font-size:54px;font-weight:800;color:var(--gold);line-height:1}
+svg.map,iframe{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:16px}iframe{height:340px}
+.ex{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--bd);padding:6px 0;font-size:14px}.ex span{flex:1}
+.bar{height:10px;background:var(--chip);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gr)}
+.diary img{width:100%;border-radius:12px;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:15px;cursor:pointer}.chk .i{font-size:22px;color:var(--mu)}.chk.on .i{color:var(--gr)}.chk.on span{text-decoration:line-through;color:var(--mu)}
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#1f5a43,#0a2218);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
 #splash.out{opacity:0;pointer-events:none}
 #splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 40px #0008;animation:pop .9s ease both}
 #splash h1{font-size:32px;margin:18px 0 4px;animation:up .9s .3s ease both}
 #splash p{color:#cfe3d8;margin:0 0 26px;animation:up .9s .5s ease both}
 #splash button{background:var(--gold);color:#3b2a00;border:0;border-radius:99px;padding:12px 30px;font-size:16px;font-weight:700;animation:up .9s .7s ease both;cursor:pointer}
 .sn{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes pop{from{transform:scale(.5);opacity:0}}
-@keyframes up{from{transform:translateY(16px);opacity:0}}
-@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
-@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+@keyframes pop{from{transform:scale(.5);opacity:0}}@keyframes up{from{transform:translateY(16px);opacity:0}}@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite"></defs></svg>
 <div id="splash"><img src="icon.svg" alt=""><h1>Family Trip<br>Gramado</h1><p>Sua viagem em família pela Serra Gaúcha</p><button id="go">Começar</button></div>
 <header><img src="icon.svg" alt=""><div><h1>Family Trip Gramado</h1><small>Gramado · Canela · Nova Petrópolis</small></div></header>
 <main>
-
-<section class="tab on" id="t-clima">
-<h2>Previsão da semana</h2>
-<div class="wx" id="wx"></div>
-<div class="note" id="wxn"></div>
-<div class="card"><h3>Hoje, o que vestir?</h3><div class="b" id="wear"></div></div>
-<h2>🎄 Natal Luz</h2>
-<div class="card xmas"><h3>Noites mágicas em Gramado</h3><div id="nl"></div>
-<div class="note" style="color:#ffd9d4;margin-top:6px">A programação muda a cada edição: confira datas e horários no site oficial do Natal Luz. Em 24 e 25/12 muitos locais fecham mais cedo.</div></div>
-<div class="card"><h3>Dicas rápidas</h3>
-<div class="b">• A serra esfria à noite, mesmo no verão: leve um casaco.</div>
-<div class="b">• Em dias de chuva, o app troca o roteiro por atrações cobertas.</div>
-<div class="b">• No Natal Luz, reserve hotel, restaurante e ingressos com antecedência.</div></div>
-</section>
-
-<section class="tab" id="t-rot">
-<h2>Roteiro das suas férias</h2>
-<div class="card">
-<div class="row"><label>Chegada <input type="date" id="d1"></label><label>Saída <input type="date" id="d2"></label></div>
-<div class="row" style="margin-top:10px"><button class="chip" id="kidsT">👶 Com crianças</button><button class="chip" id="budT">💰 Economizar</button><button class="chip" id="nlT">🎄 Natal Luz à noite</button></div>
-</div>
-<div id="rot"></div>
-</section>
-
-<section class="tab" id="t-atr">
-<h2>Passeios e atrações</h2>
-<div class="card"><h3>🎟️ Dicas de ingressos</h3>
-<div class="b">• Compre online no site oficial: costuma sair mais barato e evita fila.</div>
-<div class="b">• Pergunte por combos entre parques e por desconto para crianças (regras de idade variam).</div>
-<div class="b">• Dias úteis e horários fora do pico tendem a ser mais baratos e vazios.</div>
-<div class="b">• Atrações gratuitas: Lago Negro, Catedral de Pedra e a decoração do centro.</div></div>
-<div class="row" id="fc"></div>
-<div class="row" id="fk" style="margin-top:8px"></div>
-<div id="atr"></div>
-<div class="note">$ barato · $$ médio · $$$ caro. Valores mudam por temporada: confirme no site oficial.</div>
-</section>
-
-<section class="tab" id="t-com">
-<h2>Onde comer</h2>
-<div class="row" id="fr"></div>
-<div id="com"></div>
-<div class="card"><h3>Melhor custo-benefício</h3>
-<div class="b">• Almoço executivo e sopa de capeletti em cantinas fora do centro.</div>
-<div class="b">• Café colonial no lugar do jantar: mais barato e substitui uma refeição.</div>
-<div class="b">• Rua Coberta e Mercado: lanches e doces sem restaurante caro.</div>
-<div class="b">• Evite sexta e sábado à noite no centro: filas e preços altos.</div></div>
-</section>
-
-<section class="tab" id="t-hot">
-<h2>Onde ficar</h2>
-<div class="row" id="fh"></div>
-<div id="hot"></div>
-<div class="card"><h3>Como escolher</h3>
-<div class="b">• Perto da Rua Coberta: dá para ir a pé e economizar em transporte.</div>
-<div class="b">• Com crianças: veja piscina aquecida, café da manhã incluso e cama extra.</div>
-<div class="b">• Hospedagem em Canela ou bairros afastados costuma custar menos.</div>
-<div class="b">• Natal Luz e feriados: reserve com 3 meses ou mais de antecedência.</div></div>
-<div class="note">Sugestões gerais: preços e disponibilidade mudam, compare e confirme antes de reservar.</div>
-</section>
-
-<section class="tab" id="t-kid">
-<h2>Turismo com crianças</h2>
-<div id="kid"></div>
-<div class="card"><h3>Checklist da família</h3>
-<div class="b">• Casaco, gorro e capa de chuva para todos.</div>
-<div class="b">• Carrinho leve: há ladeiras em muitas calçadas.</div>
-<div class="b">• Documento da criança e autorização, se viajar sem os pais.</div>
-<div class="b">• Lanche e água na bolsa: as filas do Natal Luz demoram.</div>
-<div class="b">• Plano B coberto para dias de chuva.</div></div>
-</section>
-
-<section class="tab" id="t-map">
-<h2>Mapa e deslocamento</h2>
-<div class="row"><button class="btn" id="loc">📍 Minha localização</button><span class="note" id="locn"></span></div>
-<div class="row" id="fm" style="margin:8px 0"></div>
-<div id="mapbox"></div>
-<div class="card" id="sel">Selecione um ponto.</div>
-<div class="card"><h3>Como se locomover</h3>
-<div class="b">• Gramado a Canela: cerca de 8 km, 15 a 25 min de carro.</div>
-<div class="b">• Apps de transporte e táxi funcionam na região; no feriado, peça com antecedência.</div>
-<div class="b">• Centro de Gramado e Rua Coberta: ótimo a pé.</div>
-<div class="b">• Estacionamentos lotam no Natal Luz: chegue cedo.</div></div>
-</section>
-
+<section class="tab" id="t-home"></section>
+<section class="tab" id="t-rot"></section>
+<section class="tab" id="t-exp"></section>
+<section class="tab" id="t-nat"></section>
+<section class="tab" id="t-map"></section>
+<section class="tab" id="t-more"></section>
 </main>
 <nav id="nav"></nav>
 
 <script>
+"use strict";
 const $=id=>document.getElementById(id);
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-/* splash */
-for(let i=0;i<16;i++){const s=document.createElement("span");s.className="sn";s.textContent="❄";s.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*8}s`;$("splash").appendChild(s)}
-const hide=()=>{$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),700)};
-$("go").onclick=hide;setTimeout(hide,3500);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* clima */
-let WX=[["2026-12-16",24.8,14.8,20,"pc"],["2026-12-17",27.6,17,10,"ce"],["2026-12-18",28.9,18.2,15,"ch"],["2026-12-19",22.3,17.1,30,"lo"],["2026-12-20",25,18.3,15,"nu"],["2026-12-21",27.5,20.2,75,"tr"],["2026-12-22",24.7,19.1,85,"tr"],["2026-12-23",23.5,19.3,85,"ch"]],wxSrc="exemplo";
-const IC={pc:"⛅",ce:"☀️",ch:"🌧️",lo:"🌦️",nu:"☁️",tr:"⛈️",ne:"❄️",ev:"🌫️"};
-const wc=c=>c===0?"ce":c<=2?"pc":c===3?"nu":c<=48?"ev":c<=57?"lo":c<=67?"ch":c<=77?"ne":c<=82?"ch":"tr";
-const fmt=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",Object.assign({timeZone:"UTC"},o));
-function weather(){
- $("wx").innerHTML=WX.map(w=>`<div class="${w[3]>=50?"rain":""}"><b>${fmt(w[0],{weekday:"short",day:"numeric"})}</b><i>${IC[w[4]]}</i>${Math.round(w[1])}° / ${Math.round(w[2])}°<br><b>💧 ${w[3]}%</b></div>`).join("");
- $("wxn").textContent=wxSrc==="ao vivo"?"Previsão ao vivo (Open-Meteo).":wxSrc==="salva"?"Sem internet: última previsão salva.":"Sem internet: previsão de exemplo.";
- const w=WX[0];$("wear").textContent=`Hoje: ${Math.round(w[2])}° a ${Math.round(w[1])}°, chuva ${w[3]}%. `+(w[3]>=50?"Leve capa de chuva e casaco.":w[1]>=24?"Roupa leve de dia e casaco leve à noite.":"Camadas de roupa e casaco.");
+/* ===== Ícones: um objeto por conceito (sprite SVG) ===== */
+class Icons{
+ static P={home:"M3 11l9-8 9 8v10H3z M9 21v-6h6v6",cal:"M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4",compass:"M12 3a9 9 0 100 18 9 9 0 000-18z M15.5 8.5l-2 5-5 2 2-5z",
+ tree:"M12 3l5 7h-3l4 6H6l4-6H7z M12 16v5",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",dots:"M5 12h.01 M12 12h.01 M19 12h.01",
+ heart:"M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z",fork:"M7 3v8 M4 3v5a3 3 0 006 0V3 M7 11v10 M17 3c-2 2-3 5-3 8h3v10",
+ cup:"M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z M17 9h2a2 2 0 010 5h-2 M7 3v2 M11 3v2",bed:"M3 18V6 M3 14h18v4 M21 14v-2a3 3 0 00-3-3h-7v5",
+ kid:"M12 3a9 9 0 100 18 9 9 0 000-18z M8 14c1 2 3 3 4 3s3-1 4-3 M9 9.5h.01 M15 9.5h.01",snow:"M12 2v20 M4.5 7l15 10 M19.5 7l-15 10",
+ mount:"M3 20l6-11 4 6 3-4 5 9z",church:"M12 2v4 M10 4h4 M5 21V11l7-5 7 5v10z M10 21v-5h4v5",bag:"M5 8h14l-1 13H6z M9 8a3 3 0 016 0",
+ ferris:"M12 3a7 7 0 100 14 7 7 0 000-14z M12 3v14 M5 10h14 M7 5l10 10 M17 5L7 15 M8 21l4-4 4 4",wallet:"M3 7h16a2 2 0 012 2v10H5a2 2 0 01-2-2z M3 7l12-3v3 M16 14h2",
+ check:"M4 12l5 5L20 6",box:"M4 4h16v16H4z",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",
+ share:"M4 12v8h16v-8 M12 3v13 M7 8l5-5 5 5",pin:"M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z M12 12a2 2 0 100-4 2 2 0 000 4",nav:"M3 11l18-8-8 18-2-8z",
+ plus:"M12 5v14 M5 12h14",trash:"M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14",cam:"M3 8h4l2-3h6l2 3h4v12H3z M12 17a4 4 0 100-8 4 4 0 000 8z",
+ book:"M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z M20 4h-7v16h7z",suit:"M5 8h14v12H5z M9 8V5h6v3 M9 12v4 M15 12v4",gift:"M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7C9 7 8 3 11 3s1 4 1 4 0-4 3-4 2 4-3 4",
+ warn:"M12 3l10 18H2z M12 10v5 M12 18h.01",sun:"M12 8a4 4 0 100 8 4 4 0 000-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5",
+ star:"M12 3l2.7 6 6.3.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.3 9z"};
+ static mount(){$("sprite").innerHTML=Object.entries(Icons.P).map(([k,d])=>`<symbol id="i-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join("")}
+ static i(n,s){return `<svg class="i"${s?` style="font-size:${s}px"`:""}><use href="#i-${n}"/></svg>`}
 }
-async function loadWx(){
- try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-29.3746&longitude=-50.8764&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=8");
-  const d=(await r.json()).daily;WX=d.time.map((t,i)=>[t,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]||0,wc(d.weathercode[i])]);wxSrc="ao vivo";sv("wx",WX)}
- catch(e){const c=ld("wx");if(c){WX=c;wxSrc="salva"}}
- weather();roteiro();
+const I=Icons.i;
+
+/* ===== Armazenamento ===== */
+class Store{
+ static get(k,d){try{const v=localStorage.getItem("ft:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+ static set(k,v){try{localStorage.setItem("ft:"+k,JSON.stringify(v));return true}catch(e){return false}}
 }
 
-/* dados */
-const NL=["Noite 1: centro iluminado, Rua Coberta e chocolate quente.","Noite 2: Aldeia do Papai Noel e jantar de fondue.","Noite 3: Canela iluminada e Catedral de Pedra.","Noite 4: café colonial e passeio pelas decorações."];
-$("nl").innerHTML=NL.map(n=>`<div class="b">${n}</div>`).join("");
-/* nome,cat,custo,cidade,crianças,coberto,lat,lng,desc */
-const P=[
-["Lago Negro","Natureza",0,"Gramado",1,0,-29.3813,-50.8767,"Pedalinho em meio à floresta. Caminhar é gratuito."],
-["Rua Coberta","Compras",0,"Gramado",1,1,-29.3788,-50.8741,"Galeria coberta com lojas, lanches e cafés. Ótima na chuva."],
-["Mini Mundo","Parque",2,"Gramado",1,0,-29.3705,-50.8795,"Maquetes de cidades do mundo em miniatura."],
-["Snowland","Parque",3,"Gramado",1,1,-29.3590,-50.8590,"Parque de neve coberto: ideal para chuva e crianças."],
-["Parque Knorr","Natureza",1,"Gramado",1,0,-29.3925,-50.8905,"Jardins e lago para passeio tranquilo em família."],
-["Catedral de Pedra","Cultura",0,"Canela",1,1,-29.3669,-50.8110,"Igreja neogótica no centro de Canela. Entrada gratuita."],
-["Parque do Caracol","Natureza",2,"Canela",1,0,-29.3180,-50.8530,"Cascata de 131 m e trilhas na mata."],
-["Alpen Park","Parque",3,"Canela",1,0,-29.3350,-50.8130,"Tirolesa, toboágua alpino e aventura."],
-["Aldeia do Papai Noel","Parque",2,"Gramado",1,0,-29.3640,-50.8700,"Casa do Papai Noel e atividades de Natal."],
-["Museu de Cera Dreamland","Cultura",2,"Gramado",1,1,-29.3790,-50.8700,"Museu coberto, bom para dias de chuva."],
-["Vila Germânica","Cultura",1,"Nova Petrópolis",1,0,-29.3745,-51.1139,"Parque com cultura alemã e Aldeia do Imigrante."],
-["Fábrica de chocolates","Compras",1,"Gramado",1,1,-29.3770,-50.8730,"Degustação e compras (várias fábricas no centro)."]];
-const R=[
-["Café Colonial Bela Vista","Café colonial",2,"Gramado","Mesa farta de frios, bolos e quentes. Substitui uma refeição."],
-["Casa da Velha Bruxa","Café colonial",2,"Gramado","Ambiente temático, popular com crianças. Reserve."],
-["Belle du Jour","Fondue",3,"Gramado","Clássico da serra: fondue de queijo e carne."],
-["Chalet de La Mamma","Italiano",2,"Gramado","Cantina com massas e porções para dividir."],
-["Rua Coberta (lanches)","Econômico",1,"Gramado","Pastel, crepe, sopas e doces por menos."],
-["Sopa de capeletti","Econômico",1,"Nova Petrópolis","Prato típico em cantinas fora do centro, mais em conta."],
-["Cafés da Rua Torta","Café",2,"Gramado","Cappuccino, chocolate quente e tortas em clima europeu."]];
-const H=[
-["Wish Serrano Resort","Resort",3,"Gramado","Estrutura completa para família, com lazer e piscina."],
-["Laghetto Stilo Borges","Hotel",2,"Gramado","Hotel no centro, a pé das principais ruas."],
-["Casa da Montanha","Boutique",3,"Gramado","Charme e conforto, bom para casais."],
-["Pousadas em Canela","Pousada",1,"Canela","Boa opção barata: confira café da manhã e distância ao centro."],
-["Pousadas fora do centro","Pousada",1,"Gramado","Bairros afastados costumam ser mais em conta; avalie o transporte."],
-["Apartamentos por temporada","Aluguel",2,"Gramado","Cozinha ajuda a economizar com crianças e grupos."]];
-const KIDS=[["Mini Mundo","Maquetes encantam todas as idades. Evite horários de pico."],["Snowland","Neve de verdade mesmo com chuva. Veja altura mínima."],["Aldeia do Papai Noel","Combina com o Natal Luz; vá no fim da tarde."],["Parque Knorr","Espaço aberto para correr e gastar energia."],["Alpen Park","Aventura com limite de idade e altura. Confirme antes."],["Fábrica de chocolates","Degustação e lembrancinha: parada curta e barata."]];
+/* ===== Fotos (Wikipédia/Wikimedia, carregadas sob demanda) ===== */
+class Photos{
+ static cache=Store.get("ph",{});
+ static io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Photos.io.unobserve(e.target);Photos.load(e.target)}}),{rootMargin:"250px"});
+ static hydrate(root){root.querySelectorAll(".ph[data-q]").forEach(el=>Photos.io.observe(el))}
+ static async load(el){
+  const q=el.dataset.q;if(!q)return;let u=Photos.cache[q];
+  if(u===undefined){
+   try{const r=await fetch("https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=700&gsrsearch="+encodeURIComponent(q));
+    const pg=Object.values((await r.json()).query?.pages||{}).sort((a,b)=>a.index-b.index);
+    u=(pg.find(p=>p.thumbnail)||{thumbnail:{source:""}}).thumbnail.source;Photos.cache[q]=u;Store.set("ph",Photos.cache)}catch(e){return}
+  }
+  if(u){const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.classList.add("on")};im.src=u}
+ }
+}
+
+/* ===== Dados ===== */
+const KIND={see:{n:"Passeios",g:["#2f6b4f","#173f2e"]},eat:{n:"Comer",g:["#b5382f","#6e1713"]},stay:{n:"Hotéis",g:["#3b5a8c","#1d2f4d"]}};
+const TYPE={nature:["mount","Natureza"],park:["ferris","Parque"],culture:["church","Cultura"],shop:["bag","Compras"],food:["fork","Restaurante"],cafe:["cup","Café"],hotel:["bed","Hospedagem"]};
+/* kind,tipo,nome,cidade,custo,crianças,coberto,lat,lng,descrição,busca-foto */
+const RAW=[
+["see","nature","Lago Negro","Gramado",0,1,0,-29.3813,-50.8767,"Pedalinho em meio à floresta de acácias. Caminhar é gratuito.","Lago Negro Gramado"],
+["see","shop","Rua Coberta","Gramado",0,1,1,-29.3788,-50.8741,"Galeria coberta com lojas, lanches e cafés. Ótima na chuva.","Rua Coberta Gramado"],
+["see","shop","Rua Torta","Gramado",0,1,0,-29.3800,-50.8782,"Rua charmosa com cafés, lojinhas e muita decoração no Natal.","Rua Torta Gramado"],
+["see","park","Mini Mundo","Gramado",2,1,0,-29.3705,-50.8795,"Maquetes de cidades do mundo em miniatura.","Mini Mundo Gramado"],
+["see","park","Snowland","Gramado",3,1,1,-29.3590,-50.8590,"Parque de neve coberto: ideal para chuva e crianças.","Snowland Gramado"],
+["see","nature","Parque Knorr","Gramado",1,1,0,-29.3925,-50.8905,"Jardins e lago para passeio tranquilo em família.","Parque Knorr Gramado"],
+["see","nature","Lago Joaquina Rita Bier","Gramado",0,1,0,-29.3790,-50.8680,"Lago no centro, ótimo para caminhada e pausa.","Lago Joaquina Rita Bier Gramado"],
+["see","culture","Igreja Matriz São Pedro","Gramado",0,0,1,-29.3770,-50.8745,"Igreja de pedra no coração de Gramado.","Igreja São Pedro Gramado"],
+["see","park","Gramadozoo","Gramado",2,1,0,-29.3680,-50.9030,"Zoológico com animais da fauna brasileira e mundial.","Gramadozoo"],
+["see","culture","Catedral de Pedra","Canela",0,1,1,-29.3669,-50.8110,"Igreja neogótica no centro de Canela. Entrada gratuita.","Catedral de Pedra Canela"],
+["see","nature","Parque do Caracol","Canela",2,1,0,-29.3180,-50.8530,"Cascata de 131 m e trilhas na mata.","Parque Estadual do Caracol"],
+["see","park","Alpen Park","Canela",3,1,0,-29.3350,-50.8130,"Tirolesa, toboágua alpino e aventura.","Alpen Park Canela"],
+["see","park","Aldeia do Papai Noel","Gramado",2,1,0,-29.3640,-50.8700,"Casa do Papai Noel e atividades de Natal.","Natal Luz Gramado"],
+["see","culture","Museu de Cera Dreamland","Gramado",2,1,1,-29.3790,-50.8700,"Museu coberto, bom para dias de chuva.","Dreamland Museu de Cera Gramado"],
+["see","culture","Vila Germânica","Nova Petrópolis",1,1,0,-29.3745,-51.1139,"Parque com cultura alemã e Aldeia do Imigrante.","Parque Aldeia do Imigrante Nova Petrópolis"],
+["see","shop","Fábricas de chocolate","Gramado",1,1,1,-29.3770,-50.8730,"Degustação e compras (várias fábricas no centro).","Chocolate de Gramado"],
+["eat","cafe","Café Colonial Bela Vista","Gramado",2,1,1,0,0,"Mesa farta de frios, bolos e quentes. Substitui uma refeição.","Café colonial"],
+["eat","cafe","Casa da Velha Bruxa","Gramado",2,1,1,0,0,"Ambiente temático, popular com crianças. Reserve.","Café colonial"],
+["eat","food","Belle du Jour","Gramado",3,0,1,0,0,"Clássico da serra: fondue de queijo e carne.","Fondue"],
+["eat","food","Chalet de La Mamma","Gramado",2,1,1,0,0,"Cantina com massas e porções para dividir.","Culinária italiana"],
+["eat","food","Lanches na Rua Coberta","Gramado",1,1,1,0,0,"Pastel, crepe, sopas e doces por menos.","Crepe"],
+["eat","food","Sopa de capeletti","Nova Petrópolis",1,1,1,0,0,"Prato típico em cantinas fora do centro, mais em conta.","Capeletti"],
+["eat","cafe","Cafés da Rua Torta","Gramado",2,1,1,0,0,"Cappuccino, chocolate quente e tortas em clima europeu.","Chocolate quente"],
+["stay","hotel","Wish Serrano Resort","Gramado",3,1,1,0,0,"Estrutura completa para família, com lazer e piscina.",""],
+["stay","hotel","Laghetto Stilo Borges","Gramado",2,1,1,0,0,"Hotel no centro, a pé das principais ruas.",""],
+["stay","hotel","Casa da Montanha","Gramado",3,0,1,0,0,"Charme e conforto, bom para casais.",""],
+["stay","hotel","Pousadas em Canela","Canela",1,1,1,0,0,"Opção barata: confira café da manhã e distância do centro.",""],
+["stay","hotel","Pousadas fora do centro","Gramado",1,1,1,0,0,"Bairros afastados costumam ser mais em conta; avalie o transporte.",""],
+["stay","hotel","Aluguel por temporada","Gramado",2,1,1,0,0,"Cozinha ajuda a economizar com crianças e grupos.",""]];
+const ITEMS=RAW.map((r,n)=>({id:"p"+n,kind:r[0],type:r[1],name:r[2],city:r[3],cost:r[4],kids:r[5],cov:r[6],lat:r[7],lng:r[8],desc:r[9],q:r[10]}));
+const SEE=ITEMS.filter(p=>p.kind==="see");
+const byName=n=>ITEMS.find(p=>p.name===n);
+const KIDTIPS=["Mini Mundo: evite os horários de pico.","Snowland: plano B perfeito na chuva. Veja a altura mínima.","Aldeia do Papai Noel: vá no fim da tarde.","Alpen Park: confirme limites de idade e altura.","Leve lanche e água: filas no Natal Luz demoram.","Carrinho leve: há ladeiras em muitas calçadas."];
 const TH=[
 {n:"Centro de Gramado",s:["Lago Negro","Mini Mundo","Rua Coberta"],m:"Lago Negro e pedalinho",a:"Mini Mundo e Aldeia do Papai Noel",ni:"Passeio no centro e fondue na Belle du Jour",k:"Mini Mundo e Papai Noel fazem sucesso.",c:"$$"},
 {n:"Canela",s:["Catedral de Pedra","Parque do Caracol","Alpen Park"],m:"Catedral de Pedra e centro de Canela",a:"Parque do Caracol (cascata e trilhas)",ni:"Jantar leve em Canela",k:"Alpen Park tem restrição de altura.",c:"$$"},
 {n:"Aventura e natureza",s:["Parque Knorr","Alpen Park","Aldeia do Papai Noel"],m:"Parque Knorr com calma",a:"Alpen Park (tirolesa, toboágua)",ni:"Café colonial no Bela Vista",k:"Parque Knorr é o mais tranquilo para pequenos.",c:"$$$"},
 {n:"Nova Petrópolis",s:["Vila Germânica"],m:"Estrada até Nova Petrópolis",a:"Vila Germânica e Aldeia do Imigrante",ni:"Sopa de capeletti em cantina local",k:"Espaço aberto para brincar.",c:"$"},
-{n:"Chocolate e café",s:["Rua Coberta","Fábrica de chocolates","Casa da Velha Bruxa"],m:"Fábricas de chocolate e degustação",a:"Café colonial farto",ni:"Compras na Rua Coberta",k:"Criança adora ver o chocolate sendo feito.",c:"$$"}];
+{n:"Chocolate e café",s:["Rua Torta","Fábricas de chocolate","Rua Coberta"],m:"Fábricas de chocolate e degustação",a:"Café colonial farto e Rua Torta",ni:"Compras na Rua Coberta",k:"Criança adora ver o chocolate sendo feito.",c:"$$"},
+{n:"Bichos e lagos",s:["Gramadozoo","Lago Joaquina Rita Bier","Igreja Matriz São Pedro"],m:"Gramadozoo",a:"Lago Joaquina Rita Bier e Igreja Matriz",ni:"Lanche e chocolate quente no centro",k:"Zoológico encanta os pequenos.",c:"$$"}];
 const TI=[
 {n:"Chuva: neve e museus",s:["Snowland","Museu de Cera Dreamland","Rua Coberta"],m:"Snowland (neve coberta)",a:"Museu de Cera Dreamland",ni:"Jantar tranquilo e chocolate quente",k:"Snowland é o plano B perfeito para as crianças.",c:"$$$"},
-{n:"Chuva: sabores",s:["Fábrica de chocolates","Rua Coberta","Belle du Jour"],m:"Fábricas de chocolate e cafés",a:"Rua Coberta: compras e lanches",ni:"Fondue na Belle du Jour",k:"Chocolate e Rua Coberta funcionam sem molhar.",c:"$$"},
+{n:"Chuva: sabores",s:["Fábricas de chocolate","Rua Coberta","Belle du Jour"],m:"Fábricas de chocolate e cafés",a:"Rua Coberta: compras e lanches",ni:"Fondue na Belle du Jour",k:"Chocolate e Rua Coberta funcionam sem molhar.",c:"$$"},
 {n:"Chuva: Canela",s:["Catedral de Pedra","Rua Coberta"],m:"Catedral de Pedra e cafés de Canela",a:"Lojas e galerias cobertas",ni:"Jantar e vinho em Gramado",k:"Leve capas para trechos curtos a pé.",c:"$$"}];
-const S={kids:false,bud:false,nl:false,cat:"Todas",kf:false,rf:"Todos",hf:"Todos",ci:0,real:false};
-const gm=q=>"https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(q+", RS");
-const gs=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+", RS");
-const cs=n=>n?"$".repeat(n):"Grátis";
-function chips(el,arr,cur,fn){el.innerHTML="";arr.forEach(x=>{const b=document.createElement("button");b.className="chip"+(x===cur?" on":"");b.textContent=x;b.onclick=()=>fn(x);el.appendChild(b)})}
-const card=(t,tags,d,link,lt)=>`<div class="card"><div class="row"><h3>${t}</h3>${tags.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="b">${d}</div><p style="margin:6px 0 0"><a class="btn" target="_blank" rel="noopener" href="${link}">${lt}</a></p></div>`;
+const NL=["Centro iluminado, Rua Coberta e chocolate quente.","Aldeia do Papai Noel e jantar de fondue.","Canela iluminada e Catedral de Pedra.","Café colonial e passeio pelas decorações da Rua Torta."];
+const BAG=["Casaco e gorro","Capa de chuva","Calçado confortável","Documentos e RG das crianças","Carregador e power bank","Remédios de uso pessoal","Protetor solar","Lanches para o carro","Brinquedo ou livro para as crianças","Dinheiro e cartões"];
+const CATS=["Hospedagem","Comida","Passeios","Transporte","Compras","Outros"];
 
-function roteiro(){
- const a=$("d1").value,b=$("d2").value,out=$("rot");
- if(!a||!b||b<a){out.innerHTML='<div class="card">Escolha chegada e saída válidas.</div>';return}
- const days=[];for(let d=new Date(a+"T12:00:00Z");d<=new Date(b+"T12:00:00Z")&&days.length<10;d.setUTCDate(d.getUTCDate()+1))days.push(d.toISOString().slice(0,10));
- let io=0,ii=0;
- out.innerHTML=days.map((d,i)=>{
-  const w=WX.find(x=>x[0]===d),rain=w&&w[3]>=50;
-  const t=rain?TI[ii++%TI.length]:TH[io++%TH.length];
-  const url="https://www.google.com/maps/dir/"+t.s.map(x=>encodeURIComponent(x+" Gramado RS")).join("/");
-  return `<div class="card"><div class="row"><h3>Dia ${i+1} · ${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</h3><span class="tag">${w?IC[w[4]]+" "+Math.round(w[1])+"° · 💧"+w[3]+"%":"sem previsão"}</span><span class="tag">${t.c}</span></div>
-  <div class="b"><b>${t.n}</b></div>
-  <div class="b"><em>Manhã</em>${t.m}</div><div class="b"><em>Tarde</em>${t.a}</div><div class="b"><em>Noite</em>${S.nl?"🎄 "+NL[i%NL.length].replace(/^Noite \d: /,""):t.ni}</div>
-  ${S.kids?`<div class="kid">👶 ${t.k}</div>`:""}${S.bud?'<div class="kid">💰 Almoce executivo ou lanche na Rua Coberta e jante um café colonial.</div>':""}
-  <p style="margin:8px 0 0"><a class="btn alt" target="_blank" rel="noopener" href="${url}">Abrir rota do dia</a></p></div>`}).join("")+'<div class="note">Dias com chuva ≥ 50% usam atrações cobertas. Sem previsão, o roteiro assume tempo bom.</div>';
+/* ===== Clima ===== */
+class Weather{
+ static data=[["2026-12-16",24.8,14.8,20,"pc"],["2026-12-17",27.6,17,10,"ce"],["2026-12-18",28.9,18.2,15,"ch"],["2026-12-19",22.3,17.1,30,"lo"],["2026-12-20",25,18.3,15,"nu"],["2026-12-21",27.5,20.2,75,"tr"],["2026-12-22",24.7,19.1,85,"tr"],["2026-12-23",23.5,19.3,85,"ch"]];
+ static src="exemplo";static IC={pc:"⛅",ce:"☀️",ch:"🌧️",lo:"🌦️",nu:"☁️",tr:"⛈️",ne:"❄️",ev:"🌫️"};
+ static code(c){return c===0?"ce":c<=2?"pc":c===3?"nu":c<=48?"ev":c<=57?"lo":c<=67?"ch":c<=77?"ne":c<=82?"ch":"tr"}
+ static async load(){
+  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-29.3746&longitude=-50.8764&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=8");
+   const d=(await r.json()).daily;Weather.data=d.time.map((t,i)=>[t,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]||0,Weather.code(d.weathercode[i])]);Weather.src="ao vivo";Store.set("wx",Weather.data)}
+  catch(e){const c=Store.get("wx",null);if(c){Weather.data=c;Weather.src="salva"}}
+  App.renderHome();App.renderRoteiro();
+ }
+ static on(d){return Weather.data.find(x=>x[0]===d)}
+ static strip(){const n={"ao vivo":"Previsão ao vivo (Open-Meteo).",salva:"Sem internet: última previsão salva.",exemplo:"Sem internet: previsão de exemplo."}[Weather.src];
+  return `<div class="wx">${Weather.data.map(w=>`<div class="${w[3]>=50?"rain":""}"><b>${App.fmt(w[0],{weekday:"short",day:"numeric"})}</b><s>${Weather.IC[w[4]]}</s>${Math.round(w[1])}° / ${Math.round(w[2])}°<br><b>💧 ${w[3]}%</b></div>`).join("")}</div><div class="note">${n}</div>`}
 }
-function atr(){
- chips($("fc"),["Todas","Natureza","Parque","Cultura","Compras"],S.cat,x=>{S.cat=x;atr()});
- chips($("fk"),["Todas","Só com crianças","Coberto"],S.kf===true?"Só com crianças":S.kf==="c"?"Coberto":"Todas",x=>{S.kf=x==="Todas"?false:x==="Coberto"?"c":true;atr()});
- $("atr").innerHTML=P.filter(p=>(S.cat==="Todas"||p[1]===S.cat)&&(S.kf===true?p[4]:S.kf==="c"?p[5]:true)).sort((x,y)=>S.bud?x[2]-y[2]:0).map(p=>card(p[0],[cs(p[2]),p[3]].concat(p[5]?["☂️ coberto"]:[]),p[8],gm(p[0]+", "+p[3]),"Como chegar")).join("");
-}
-function com(){
- chips($("fr"),["Todos","$","$$","$$$"],S.rf,x=>{S.rf=x;com()});
- $("com").innerHTML=R.filter(r=>S.rf==="Todos"||r[2]===S.rf.length).map(r=>card(r[0],["$".repeat(r[2]),r[1]],r[4],gm(r[0]+", "+r[3]),"Como chegar")).join("");
-}
-function hot(){
- chips($("fh"),["Todos","$","$$","$$$"],S.hf,x=>{S.hf=x;hot()});
- $("hot").innerHTML=H.filter(r=>S.hf==="Todos"||r[2]===S.hf.length).map(r=>card(r[0],["$".repeat(r[2]),r[1],r[3]],r[4],gs(r[0]+", "+r[3]),"Ver no mapa")).join("");
-}
-$("kid").innerHTML=KIDS.map(k=>card(k[0],["👶"],k[1],gm(k[0]+" Gramado"),"Como chegar")).join("");
 
-/* mapa */
-let me=null;
-const X=lng=>(lng+51.16)/0.38*340+10,Y=lat=>(-29.28-lat)/0.14*270+15;
-const dist=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
-function map(){
- chips($("fm"),["Esquema","Mapa real"],S.real?"Mapa real":"Esquema",x=>{S.real=x==="Mapa real";map()});
- const p=P[S.ci];
- if(S.real){$("mapbox").innerHTML=`<iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${p[7]-.04},${p[6]-.025},${p[7]+.04},${p[6]+.025}&layer=mapnik&marker=${p[6]},${p[7]}"></iframe><div class="row" style="margin-top:6px">${P.map((q,i)=>`<button class="chip${i===S.ci?" on":""}" data-i="${i}">${q[0]}</button>`).join("")}</div>`;
-  $("mapbox").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.ci=+b.dataset.i;map()})}
- else{let s='<text x="10" y="292" font-size="9" fill="currentColor" opacity=".6">Mapa esquemático (aproximado)</text>';
-  s+=P.map((q,i)=>`<g class="pt" data-i="${i}"><circle cx="${X(q[7])}" cy="${Y(q[6])}" r="${S.ci===i?9:7}" fill="${S.ci===i?"#b5382f":"#2f7d5b"}"/><text x="${X(q[7])}" y="${Y(q[6])+3.5}" font-size="9" fill="#fff" text-anchor="middle">${i+1}</text></g>`).join("");
-  if(me&&me.lat<-29.28&&me.lat>-29.42&&me.lng>-51.16&&me.lng<-50.78)s+=`<circle cx="${X(me.lng)}" cy="${Y(me.lat)}" r="6" fill="#2b7bff" stroke="#fff" stroke-width="2"/>`;
-  $("mapbox").innerHTML=`<svg viewBox="0 0 360 300">${s}</svg>`;
-  $("mapbox").querySelectorAll(".pt").forEach(g=>g.onclick=()=>{S.ci=+g.dataset.i;map()})}
- const d=me?" · a "+dist(me.lat,me.lng,p[6],p[7]).toFixed(1)+" km de você":"";
- $("sel").innerHTML=`<h3>${S.ci+1}. ${p[0]}</h3><div class="b">${p[3]}${d}</div><p style="margin:6px 0 0"><a class="btn" target="_blank" rel="noopener" href="${gm(p[0]+", "+p[3])}">Abrir rota ao vivo</a></p>`;
+/* ===== Mapa ===== */
+class MapView{
+ static ci=0;static real=false;static me=null;
+ static X(l){return (l+51.16)/0.38*340+10}static Y(l){return (-29.28-l)/0.14*270+15}
+ static dist(a,b,c,d){const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+ static locate(){const n=$("locn");try{if(!navigator.geolocation){n.textContent="Localização indisponível.";return}
+  navigator.geolocation.watchPosition(p=>{MapView.me={lat:p.coords.latitude,lng:p.coords.longitude};n.textContent="Seguindo você.";MapView.render()},()=>{n.textContent="Sem permissão de localização."},{enableHighAccuracy:true})}catch(e){n.textContent="Localização indisponível."}}
+ static render(){
+  const p=SEE[MapView.ci],me=MapView.me;let box;
+  if(MapView.real)box=`<iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lng-.04},${p.lat-.025},${p.lng+.04},${p.lat+.025}&layer=mapnik&marker=${p.lat},${p.lng}"></iframe><div class="row" style="margin-top:8px">${SEE.map((q,i)=>App.chip(q.name,"sel",{i},i===MapView.ci)).join("")}</div>`;
+  else{let s='<text x="10" y="292" font-size="9" fill="currentColor" opacity=".6">Mapa esquemático (aproximado)</text>';
+   s+=SEE.map((q,i)=>`<g data-act="sel" data-i="${i}" style="cursor:pointer"><circle cx="${MapView.X(q.lng)}" cy="${MapView.Y(q.lat)}" r="${MapView.ci===i?9:7}" fill="${MapView.ci===i?"#b5382f":"#2f7d5b"}"/><text x="${MapView.X(q.lng)}" y="${MapView.Y(q.lat)+3.5}" font-size="9" fill="#fff" text-anchor="middle">${i+1}</text></g>`).join("");
+   if(me&&me.lat<-29.28&&me.lat>-29.42&&me.lng>-51.16&&me.lng<-50.78)s+=`<circle cx="${MapView.X(me.lng)}" cy="${MapView.Y(me.lat)}" r="6" fill="#2b7bff" stroke="#fff" stroke-width="2"/>`;
+   box=`<svg class="map" viewBox="0 0 360 300">${s}</svg>`}
+  const d=me?" · a "+MapView.dist(me.lat,me.lng,p.lat,p.lng).toFixed(1)+" km de você":"";
+  $("t-map").innerHTML=`<h2>Mapa e deslocamento</h2><div class="row"><button class="btn" data-act="loc">${I("pin")} Minha localização</button><span class="note" id="locn">${me?"Seguindo você.":""}</span></div>
+  <div class="row" style="margin:10px 0">${App.chip("Esquema","real",{v:0},!MapView.real)}${App.chip("Mapa real","real",{v:1},MapView.real)}</div>${box}
+  <div class="card"><h3>${MapView.ci+1}. ${esc(p.name)}</h3><div class="b">${p.city}${d}</div><p style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="${App.route(p)}">${I("nav")} Abrir rota ao vivo</a></p></div>
+  <div class="card"><h3>Como se locomover</h3><div class="b">• Gramado a Canela: cerca de 8 km, 15 a 25 min de carro.</div><div class="b">• Apps de transporte e táxi funcionam na região.</div><div class="b">• Centro e Rua Coberta: ótimo a pé.</div><div class="b">• No Natal Luz, estacionamentos lotam: chegue cedo.</div></div>`;
+ }
 }
-$("loc").onclick=()=>{try{
- if(!navigator.geolocation){$("locn").textContent="Localização indisponível.";return}
- navigator.geolocation.watchPosition(p=>{me={lat:p.coords.latitude,lng:p.coords.longitude};$("locn").textContent="Seguindo você.";map()},()=>{$("locn").textContent="Sem permissão de localização."},{enableHighAccuracy:true})}catch(e){$("locn").textContent="Localização indisponível."}};
 
-/* navegação */
-const TABS=[["clima","🏠","Início"],["rot","🗓️","Roteiro"],["atr","🎡","Passeios"],["com","🍽️","Comer"],["hot","🏨","Hotéis"],["kid","👶","Crianças"],["map","🗺️","Mapa"]];
-$("nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("");
-function go(t){document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="map")map();scrollTo(0,0)}
-$("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
-const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-$("d1").value=iso(0);$("d2").value=iso(3);
-$("d1").onchange=$("d2").onchange=roteiro;
-[["kidsT","kids"],["budT","bud"],["nlT","nl"]].forEach(([id,k])=>$(id).onclick=e=>{S[k]=!S[k];e.target.classList.toggle("on",S[k]);roteiro();if(k==="bud")atr()});
-weather();roteiro();atr();com();hot();go("clima");loadWx();
-if("serviceWorker" in navigator&&!window.Capacitor&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* ===== Aplicativo ===== */
+class App{
+ static S={tab:"home",kids:false,bud:false,nl:false,kind:"see",cost:0,cov:false,q:"",more:"gastos",d1:"",d2:""};
+ static fav=Store.get("fav",[]);
+ static fmt(d,o){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",Object.assign({timeZone:"UTC"},o))}
+ static route(p){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(p.name+", "+p.city+", RS")}
+ static chip(t,act,data,on){return `<button class="chip${on?" on":""}" data-act="${act}"${Object.entries(data||{}).map(([k,v])=>` data-${k}="${esc(v)}"`).join("")}>${t}</button>`}
+ static cost(n){return n?"$".repeat(n):"Grátis"}
+ static iso(o){const d=new Date();d.setDate(d.getDate()+o);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+ static card(p){
+  const [ic,tn]=TYPE[p.type],g=KIND[p.kind].g,f=App.fav.includes(p.id);
+  const link=p.kind==="stay"?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", "+p.city+", RS"):App.route(p);
+  return `<article class="pc"><div class="ph" style="--g1:${g[0]};--g2:${g[1]}" data-q="${esc(p.q)}">${I(ic)?`<span class="big">${I(ic,54)}</span>`:""}<span class="ic">${I(ic)} ${tn}</span><button class="fav${f?" on":""}" data-act="fav" data-id="${p.id}" aria-label="Favoritar">${I("heart")}</button></div>
+  <div class="pb"><h3>${esc(p.name)}</h3><div class="row"><span class="tag">${App.cost(p.cost)}</span><span class="tag">${p.city}</span>${p.cov?'<span class="tag">☂️ coberto</span>':""}${p.kids?'<span class="tag">👶 crianças</span>':""}</div><div class="b">${esc(p.desc)}</div>
+  <a class="btn s" target="_blank" rel="noopener" href="${link}">${I("nav")} ${p.kind==="stay"?"Ver no mapa":"Como chegar"}</a></div></article>`}
+ static hydrate(el){Photos.hydrate(el)}
+
+ static renderHome(){
+  const w=Weather.data[0],n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x=new Date(n.getFullYear()+1,11,25);const d=Math.ceil((x-n)/864e5);
+  const Q=[["cal","Roteiro","rot"],["tree","Natal Luz","nat"],["kid","Crianças","kids"],["map","Mapa","map"],["wallet","Gastos","m:gastos"],["suit","Mala","m:mala"]];
+  $("t-home").innerHTML=`<div class="hero"><span class="big">${I("tree",110)}</span><h2>Boa viagem! 🏔️</h2><p>Sua família pela Serra Gaúcha</p><div class="row" style="margin-top:12px"><span class="pill">${Weather.IC[w[4]]} ${Math.round(w[2])}° a ${Math.round(w[1])}° hoje</span><span class="pill">🎄 ${d===0?"Hoje é Natal!":d+" dias para o Natal"}</span></div></div>
+  <div class="grid">${Q.map(q=>`<button class="q" data-act="quick" data-t="${q[2]}">${I(q[0])}${q[1]}</button>`).join("")}</div>
+  <h2>Previsão da semana</h2>${Weather.strip()}
+  <div class="card"><h3>${I("sun")} Hoje, o que vestir?</h3><div class="b">${w[3]>=50?"Leve capa de chuva e casaco.":w[1]>=24?"Roupa leve de dia e casaco leve à noite.":"Camadas de roupa e casaco."}</div></div>
+  <h2>Destaques</h2>${["Lago Negro","Snowland","Catedral de Pedra"].map(n=>App.card(byName(n))).join("")}`;
+  App.hydrate($("t-home"));
+ }
+ static plan(){
+  const S=App.S,a=S.d1,b=S.d2;if(!a||!b||b<a)return null;
+  const days=[];for(let d=new Date(a+"T12:00:00Z");d<=new Date(b+"T12:00:00Z")&&days.length<10;d.setUTCDate(d.getUTCDate()+1))days.push(d.toISOString().slice(0,10));
+  let io=0,ii=0;return days.map((d,i)=>{const w=Weather.on(d),t=(w&&w[3]>=50)?TI[ii++%TI.length]:TH[io++%TH.length];return {d,w,t,i,night:S.nl?"🎄 "+NL[i%NL.length]:t.ni}});
+ }
+ static renderRoteiro(){
+  const S=App.S,P=App.plan();
+  const body=!P?'<div class="card">Escolha chegada e saída válidas.</div>':P.map(({d,w,t,i,night})=>{
+   const ph=byName(t.s[0]),url="https://www.google.com/maps/dir/"+t.s.map(x=>encodeURIComponent(x+" Gramado RS")).join("/");
+   return `<div class="card"><div class="row"><h3>Dia ${i+1} · ${App.fmt(d,{weekday:"short",day:"numeric",month:"short"})}</h3><span class="tag">${w?Weather.IC[w[4]]+" "+Math.round(w[1])+"° · 💧"+w[3]+"%":"sem previsão"}</span><span class="tag">${t.c}</span></div>
+   <div class="ph short" style="--g1:#2f6b4f;--g2:#173f2e" data-q="${esc(ph?ph.q:"Gramado")}"><span class="big">${I("compass",40)}</span><span class="ic">${esc(t.n)}</span></div>
+   <div class="b"><em>Manhã</em>${t.m}</div><div class="b"><em>Tarde</em>${t.a}</div><div class="b"><em>Noite</em>${night}</div>
+   ${S.kids?`<div class="kid">👶 ${t.k}</div>`:""}${S.bud?`<div class="kid">💰 Almoce executivo ou lanche na Rua Coberta e jante um café colonial.</div>`:""}
+   <p style="margin-top:8px"><a class="btn g s" target="_blank" rel="noopener" href="${url}">${I("nav")} Abrir rota do dia</a></p></div>`}).join("")+'<div class="note">Dias com chuva de 50% ou mais usam atrações cobertas. Sem previsão, o roteiro assume tempo bom.</div>';
+  $("t-rot").innerHTML=`<h2>Roteiro das suas férias</h2><div class="card"><div class="row"><label>Chegada <input type="date" id="d1" value="${S.d1}"></label><label>Saída <input type="date" id="d2" value="${S.d2}"></label></div>
+  <div class="row" style="margin-top:10px">${App.chip("👶 Com crianças","tog",{k:"kids"},S.kids)}${App.chip("💰 Economizar","tog",{k:"bud"},S.bud)}${App.chip("🎄 Natal Luz à noite","tog",{k:"nl"},S.nl)}</div>
+  <p style="margin-top:10px"><button class="btn s" data-act="share">${I("share")} Compartilhar roteiro</button></p></div>${body}`;
+  App.hydrate($("t-rot"));
+  $("d1").onchange=e=>{App.S.d1=e.target.value;Store.set("d1",App.S.d1);App.renderRoteiro()};$("d2").onchange=e=>{App.S.d2=e.target.value;Store.set("d2",App.S.d2);App.renderRoteiro()};
+ }
+ static share(){
+  const P=App.plan();if(!P)return;
+  const txt="Roteiro Family Trip Gramado\n\n"+P.map(x=>`Dia ${x.i+1} (${App.fmt(x.d,{day:"numeric",month:"short"})}): ${x.t.n}\n- Manhã: ${x.t.m}\n- Tarde: ${x.t.a}\n- Noite: ${x.night}`).join("\n\n");
+  try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}}catch(e){}
+  try{navigator.clipboard.writeText(txt);alert("Roteiro copiado!")}catch(e){prompt("Copie o roteiro:",txt)}
+ }
+ static renderExplorar(){
+  const S=App.S,K=[["see","Passeios"],["eat","Comer"],["stay","Hotéis"],["kids","Crianças"]];
+  $("t-exp").innerHTML=`<h2>Explorar</h2><div class="row">${K.map(k=>App.chip(k[1],"kind",{v:k[0]},S.kind===k[0])).join("")}</div>
+  <div class="row" style="margin:8px 0"><input id="q" placeholder="Buscar..." value="${esc(S.q)}" style="flex:1">${["Todos","$","$$","$$$"].map((c,i)=>App.chip(c,"cost",{v:i},S.cost===i)).join("")}${App.chip("☂️ Coberto","cov",{},S.cov)}</div>
+  ${S.kind==="see"?`<div class="card"><h3>🎟️ Dicas de ingressos</h3><div class="b">• Compre online no site oficial: costuma ser mais barato e evita fila.</div><div class="b">• Pergunte por combos e desconto infantil (as regras de idade variam).</div><div class="b">• Dias úteis e horários fora do pico são mais baratos e vazios.</div></div>`:""}
+  ${S.kind==="kids"?`<div class="card"><h3>👶 Dicas para famílias</h3>${KIDTIPS.map(t=>`<div class="b">• ${t}</div>`).join("")}</div>`:""}
+  ${S.kind==="eat"?`<div class="card"><h3>Melhor custo-benefício</h3><div class="b">• Café colonial no lugar do jantar: mais barato e substitui uma refeição.</div><div class="b">• Evite sexta e sábado à noite no centro: filas e preços altos.</div></div>`:""}
+  <div id="exl"></div><div class="note">$ barato · $$ médio · $$$ caro. Valores mudam por temporada. Fotos da Wikipédia/Wikimedia, ilustrativas e podem não corresponder ao local.</div>`;
+  $("q").oninput=e=>{App.S.q=e.target.value;App.renderList()};App.renderList();
+ }
+ static renderList(){
+  const S=App.S,q=S.q.trim().toLowerCase();
+  const L=ITEMS.filter(p=>(S.kind==="kids"?p.kids:p.kind===S.kind)&&(!S.cost||p.cost===S.cost)&&(!S.cov||p.cov)&&(!q||(p.name+p.city+p.desc).toLowerCase().includes(q)));
+  $("exl").innerHTML=L.length?L.map(App.card).join(""):'<div class="card">Nada encontrado.</div>';App.hydrate($("exl"));
+ }
+ static renderNatal(){
+  const n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x=new Date(n.getFullYear()+1,11,25);const d=Math.ceil((x-n)/864e5);
+  $("t-nat").innerHTML=`<div class="xm"><div class="lights">${"<span></span>".repeat(22)}</div><div>${I("tree",44)}</div><h2>Natal Luz Gramado</h2><p>Luzes, desfiles e encanto na serra</p><div style="margin-top:12px"><div class="cnt">${d}</div><p>${d===0?"Hoje é Natal!":"dias para o Natal"}</p></div></div>
+  <div class="card"><h3>${I("star")} O que esperar</h3><div class="b">• Decoração e iluminação no centro e nas ruas charmosas.</div><div class="b">• Desfiles, shows e atrações temáticas (a programação muda a cada edição).</div><div class="b">• Papai Noel, parques decorados e gastronomia de inverno: fondue, chocolate quente e café colonial.</div><p style="margin-top:8px"><a class="btn g s" target="_blank" rel="noopener" href="https://www.google.com/search?q=Natal+Luz+Gramado+programa%C3%A7%C3%A3o+oficial">${I("nav")} Ver programação oficial</a></p></div>
+  <h2>4 noites mágicas</h2>${NL.map((t,i)=>`<div class="card"><div class="row"><h3>Noite ${i+1}</h3></div><div class="b">${t}</div></div>`).join("")}
+  <div class="card"><h3>${I("gift")} Dicas de ouro</h3><div class="b">• Reserve hotel, restaurante e ingressos com muita antecedência.</div><div class="b">• Chegue cedo aos shows e desfiles para pegar bons lugares.</div><div class="b">• Deixe o carro no hotel e use apps ou táxi à noite.</div><div class="b">• Agasalhe todos: a noite esfria, mesmo no verão.</div><div class="b">• Em 24 e 25/12 muitos locais fecham mais cedo: confirme antes.</div></div>
+  <div class="card"><h3>👶 Natal Luz com crianças</h3><div class="b">• Vá à Aldeia do Papai Noel no fim da tarde, com menos fila.</div><div class="b">• Leve lanche, água e um brinquedo para a espera.</div><div class="b">• Combine um ponto de encontro caso se percam na multidão.</div></div>`;
+ }
+ static renderMais(){
+  const S=App.S,M=[["gastos","Gastos"],["mala","Mala"],["diario","Diário"],["uteis","Úteis"],["fav","Favoritos"]];let c="";
+  if(S.more==="gastos"){
+   const E=Store.get("exp",[]),lim=Store.get("lim",0),tot=E.reduce((s,e)=>s+e.v,0),by={};E.forEach(e=>by[e.c]=(by[e.c]||0)+e.v);
+   c=`<div class="card"><h3>${I("wallet")} Gastos da viagem</h3><div class="row" style="margin:8px 0"><label>Orçamento R$ <input id="lim" type="number" inputmode="decimal" value="${lim||""}" style="width:110px"></label><button class="btn s" data-act="lim">Salvar</button></div>
+   <div class="b"><b>Total: R$ ${tot.toFixed(2)}</b>${lim?` · restam R$ ${(lim-tot).toFixed(2)}`:""}</div>${lim?`<div class="bar"><i style="width:${Math.min(100,tot/lim*100)}%;${tot>lim?"background:var(--ac)":""}"></i></div>`:""}
+   ${Object.entries(by).map(([k,v])=>`<div class="note">${k}: R$ ${v.toFixed(2)}</div>`).join("")}</div>
+   <div class="card"><div class="row"><input id="ed" placeholder="Descrição" style="flex:1;min-width:120px"><input id="ev" type="number" inputmode="decimal" placeholder="R$" style="width:90px"><select id="ec">${CATS.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn s" data-act="addexp">${I("plus")}</button></div>
+   ${E.map((e,i)=>`<div class="ex"><span>${esc(e.d)} <em class="note">${e.c}</em></span><b>R$ ${e.v.toFixed(2)}</b><button class="chip" data-act="delexp" data-i="${i}">${I("trash")}</button></div>`).join("")}</div>`}
+  else if(S.more==="mala"){
+   const B=Store.get("bag",BAG.map(t=>({t,k:0})));
+   c=`<div class="card"><h3>${I("suit")} Checklist da mala</h3>${B.map((b,i)=>`<div class="chk${b.k?" on":""}" data-act="tbag" data-i="${i}">${I(b.k?"check":"box",22)}<span>${esc(b.t)}</span></div>`).join("")}<div class="row" style="margin-top:8px"><input id="nb" placeholder="Novo item" style="flex:1"><button class="btn s" data-act="addbag">${I("plus")}</button></div></div>`}
+  else if(S.more==="diario"){
+   const D=Store.get("dia",[]);
+   c=`<div class="card"><h3>${I("book")} Diário da viagem</h3><textarea id="dt" placeholder="Como foi o dia?"></textarea><div class="row" style="margin-top:8px"><label class="chip">${I("cam")} Foto<input id="df" type="file" accept="image/*" hidden></label><button class="btn s" data-act="adddia">${I("plus")} Salvar</button><span class="note" id="dn"></span></div></div>
+   ${D.map((e,i)=>`<div class="card diary"><div class="row"><b>${e.d}</b><button class="chip" data-act="deldia" data-i="${i}">${I("trash")}</button></div><div class="b">${esc(e.t)}</div>${e.p?`<img src="${e.p}" alt="">`:""}</div>`).join("")}`}
+  else if(S.more==="uteis"){
+   c=`<div class="card"><h3>${I("phone")} Telefones úteis</h3>${[["Polícia Militar","190"],["SAMU","192"],["Bombeiros","193"],["Defesa Civil","199"]].map(t=>`<div class="ex"><span>${t[0]}</span><a class="btn s" href="tel:${t[1]}">${I("phone")} ${t[1]}</a></div>`).join("")}</div>
+   <div class="card"><h3>${I("warn")} Dicas de segurança</h3><div class="b">• Estradas da serra têm neblina: dirija devagar.</div><div class="b">• Guarde documentos e valores no hotel.</div><div class="b">• Confira o tempo antes de passeios ao ar livre.</div></div>
+   <div class="card"><h3>Links</h3><p><a class="btn g s" target="_blank" rel="noopener" href="https://www.google.com/search?q=turismo+Gramado+informa%C3%A7%C3%B5es+oficiais">${I("nav")} Turismo oficial</a></p></div>`}
+  else{const F=ITEMS.filter(p=>App.fav.includes(p.id));c=F.length?F.map(App.card).join(""):`<div class="card">Toque no ${I("heart")} de um lugar para salvar aqui.</div>`}
+  $("t-more").innerHTML=`<h2>Mais</h2><div class="row">${M.map(m=>App.chip(m[1],"more",{v:m[0]},S.more===m[0])).join("")}</div>${c}`;App.hydrate($("t-more"));
+ }
+ static resize(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,520/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(file)}
+
+ static go(t){
+  App.S.tab=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  ({home:App.renderHome,rot:App.renderRoteiro,exp:App.renderExplorar,nat:App.renderNatal,map:()=>MapView.render(),more:App.renderMais})[t]();scrollTo(0,0);
+ }
+ static act(a,d,el){
+  const S=App.S;
+  if(a==="fav"){const i=App.fav.indexOf(d.id);i<0?App.fav.push(d.id):App.fav.splice(i,1);Store.set("fav",App.fav);document.querySelectorAll(`.fav[data-id="${d.id}"]`).forEach(b=>b.classList.toggle("on",i<0));if(S.tab==="more"&&S.more==="fav")App.renderMais();return}
+  if(a==="quick"){if(d.t==="kids"){S.kind="kids";return App.go("exp")}if(d.t.startsWith("m:")){S.more=d.t.slice(2);return App.go("more")}return App.go(d.t)}
+  if(a==="tog"){S[d.k]=!S[d.k];return App.renderRoteiro()}
+  if(a==="share")return App.share();
+  if(a==="kind"){S.kind=d.v;return App.renderExplorar()}
+  if(a==="cost"){S.cost=+d.v;return App.renderExplorar()}
+  if(a==="cov"){S.cov=!S.cov;return App.renderExplorar()}
+  if(a==="sel"){MapView.ci=+d.i;return MapView.render()}
+  if(a==="real"){MapView.real=d.v==="1";return MapView.render()}
+  if(a==="loc")return MapView.locate();
+  if(a==="more"){S.more=d.v;return App.renderMais()}
+  if(a==="lim"){Store.set("lim",parseFloat($("lim").value)||0);return App.renderMais()}
+  if(a==="addexp"){const v=parseFloat($("ev").value);if(!v)return;const E=Store.get("exp",[]);E.push({d:$("ed").value||"Gasto",v,c:$("ec").value});Store.set("exp",E);return App.renderMais()}
+  if(a==="delexp"){const E=Store.get("exp",[]);E.splice(+d.i,1);Store.set("exp",E);return App.renderMais()}
+  if(a==="tbag"){const B=Store.get("bag",BAG.map(t=>({t,k:0})));B[+d.i].k=B[+d.i].k?0:1;Store.set("bag",B);return App.renderMais()}
+  if(a==="addbag"){const t=$("nb").value.trim();if(!t)return;const B=Store.get("bag",BAG.map(t=>({t,k:0})));B.push({t,k:0});Store.set("bag",B);return App.renderMais()}
+  if(a==="deldia"){const D=Store.get("dia",[]);D.splice(+d.i,1);Store.set("dia",D);return App.renderMais()}
+  if(a==="adddia"){
+   const t=$("dt").value.trim(),f=$("df").files[0];if(!t&&!f)return;
+   const save=p=>{const D=Store.get("dia",[]);D.unshift({d:new Date().toLocaleDateString("pt-BR"),t,p});if(!Store.set("dia",D)){D.shift();$("dn").textContent="Sem espaço para mais fotos.";return}App.renderMais()};
+   f?App.resize(f,save):save("");
+  }
+ }
+ static init(){
+  Icons.mount();
+  for(let i=0;i<16;i++){const s=document.createElement("span");s.className="sn";s.textContent="❄";s.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*8}s`;$("splash").appendChild(s)}
+  const hide=()=>{$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),700)};$("go").onclick=hide;setTimeout(hide,3500);
+  const T=[["home","home","Início"],["rot","cal","Roteiro"],["exp","compass","Explorar"],["nat","tree","Natal"],["map","map","Mapa"],["more","dots","Mais"]];
+  $("nav").innerHTML=T.map(t=>`<button data-t="${t[0]}">${I(t[1])}${t[2]}</button>`).join("");
+  $("nav").onclick=e=>{const b=e.target.closest("button");if(b)App.go(b.dataset.t)};
+  document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t)App.act(t.dataset.act,t.dataset,t)});
+  App.S.d1=Store.get("d1",App.iso(0));App.S.d2=Store.get("d2",App.iso(3));
+  if(App.S.d1<App.iso(0)){App.S.d1=App.iso(0);App.S.d2=App.iso(3)}
+  App.go("home");Weather.load();
+  if("serviceWorker" in navigator&&!window.Capacitor&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+ }
+}
+App.init();
 </script>
 </body>
 </html>

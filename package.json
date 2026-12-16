@@ -1,0 +1,19 @@
+{
+  "name": "family-trip-gramado",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Family Trip Gramado - guia de viagem em família",
+  "scripts": {
+    "assets": "capacitor-assets generate --android",
+    "android:add": "cap add android",
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

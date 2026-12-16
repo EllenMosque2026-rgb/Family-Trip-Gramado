@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.familytrip.gramado",
+  "appName": "Family Trip Gramado",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

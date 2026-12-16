@@ -9,69 +9,71 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f4f1ea;--card:#fff;--tx:#1d2923;--mu:#68756d;--ac:#b5382f;--gr:#2f6b4f;--bd:#e6e0d4;--chip:#ece6da;--gold:#ffd36b;--sh:0 4px 18px #1d29230f}
-@media (prefers-color-scheme:dark){:root{--bg:#101915;--card:#1b2822;--tx:#eef2ee;--mu:#9fb0a5;--ac:#ef7b6f;--gr:#4f9c78;--bd:#2b3a32;--chip:#27372f;--sh:none;color-scheme:dark}}
+:root{--bg:#f7f4ee;--card:#fff;--tx:#17241d;--mu:#6b776f;--gr:#1f4d3a;--ac:#8c2f2a;--gold:#b8893a;--bd:#e8e1d2;--chip:#f1ecdf;--sh:0 8px 28px #17241d14;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1612;--card:#16231d;--tx:#eef2ee;--mu:#9bada2;--gr:#5aa883;--ac:#e0786d;--gold:#d9b36a;--bd:#26362d;--chip:#1f2f27;--sh:none;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
-header{background:linear-gradient(135deg,#1f5a43,#0f3024);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:15}
-header img{width:42px;height:42px;border-radius:11px}
-header h1{margin:0;font-size:19px;line-height:1.1}header small{color:#cfe3d8}
-h2{font-size:19px;margin:20px 0 8px}h3{margin:0;font-size:16px}p{margin:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px}
+header{background:linear-gradient(135deg,#1f5a43,#0c2a1f);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:15;border-bottom:2px solid var(--gold)}
+header img{width:40px;height:40px;border-radius:11px}header h1{margin:0;font-size:19px;line-height:1.1}header small{color:#cfe3d8;letter-spacing:.4px}
+header .pill{margin-left:auto}
+h2{font-size:21px;margin:22px 0 10px}h3{margin:0;font-size:17px}p{margin:0}
 main{max-width:720px;margin:auto;padding:0 14px}
-.tab{display:none}.tab.on{display:block;animation:fi .3s}
-@keyframes fi{from{opacity:0;transform:translateY(6px)}}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
-nav button{flex:1;border:0;background:none;color:var(--mu);padding:8px 0 6px;font-size:10.5px;cursor:pointer}
-nav button .i{display:block;margin:0 auto 2px;font-size:22px}nav button.on{color:var(--ac);font-weight:700}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:var(--sh)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{border:0;background:var(--chip);color:var(--tx);border-radius:99px;padding:7px 13px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.chip.on{background:var(--gr);color:#fff}
-.btn{display:inline-flex;gap:6px;align-items:center;background:var(--ac);color:#fff;border:0;border-radius:11px;padding:8px 14px;font-size:14px;text-decoration:none;cursor:pointer}
-.btn.g{background:var(--gr)}.btn.s{padding:6px 10px;font-size:13px}
-input,select,textarea{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);max-width:100%}
-textarea{width:100%;min-height:70px}
-.tag{font-size:12px;background:var(--chip);border-radius:6px;padding:2px 7px;color:var(--mu)}
-.b{margin:4px 0;font-size:15px}.b em{font-style:normal;color:var(--mu);font-size:13px;display:inline-block;min-width:52px}
-.kid{background:var(--chip);border-radius:9px;padding:6px 10px;font-size:14px;margin-top:6px}
-.note{font-size:12px;color:var(--mu);margin-top:6px}
-.hero{background:linear-gradient(135deg,#1f5a43,#0f3024);color:#fff;border-radius:20px;padding:18px;margin:14px 0;position:relative;overflow:hidden}
-.hero h2{margin:0 0 4px;font-size:24px}.hero p{color:#cfe3d8}
-.hero .big{position:absolute;right:-10px;bottom:-14px;font-size:110px;opacity:.12}
-.pill{background:#ffffff22;border-radius:99px;padding:5px 11px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.tab{display:none}.tab.on{display:block;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:700px;margin:auto;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:24px;box-shadow:0 10px 30px #0003;display:flex;z-index:20;padding:4px}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:7px 0 5px;font-size:10px;cursor:pointer;position:relative;letter-spacing:.2px}
+nav button .i{display:block;margin:0 auto 2px;font-size:22px}nav button.on{color:var(--gr);font-weight:700}
+nav button.on::after{content:"";position:absolute;bottom:0;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.card>h3{margin-bottom:6px;display:flex;gap:8px;align-items:center}.card>h3 .i{color:var(--gold);font-size:19px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.row.sc>*{flex:none}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--gr);border-color:var(--gr);color:#fff}.chip.on .i{color:#fff}.chip .i{color:var(--gold)}
+.btn{display:inline-flex;gap:6px;align-items:center;background:var(--gr);color:#fff;border:0;border-radius:12px;padding:9px 16px;font-size:14px;text-decoration:none;cursor:pointer;letter-spacing:.2px}
+.btn.o{background:transparent;color:var(--gr);border:1px solid var(--gr)}.btn.s{padding:6px 12px;font-size:13px}.btn.r{background:var(--ac)}
+input,select,textarea{font:inherit;padding:9px 11px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);max-width:100%}textarea{width:100%;min-height:70px}
+label{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:3px}
+.tag{font-size:12px;background:var(--chip);border-radius:7px;padding:2px 8px;color:var(--mu);display:inline-flex;gap:4px;align-items:center}
+.b{margin:5px 0;font-size:15px}.note{font-size:12px;color:var(--mu);margin-top:6px}
+.kid{background:var(--chip);border-radius:11px;padding:7px 11px;font-size:14px;margin-top:8px;display:flex;gap:8px;align-items:flex-start}.kid .i{color:var(--gold);margin-top:3px}
+.hero{background:linear-gradient(180deg,#143d2d 0%,#0c261c 100%);color:#fff;border-radius:24px;padding:20px 18px 78px;margin:14px 0;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.hero h2{margin:0 0 4px;font-size:27px;color:#fff}.hero p{color:#cfe3d8}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:96px}.hero .moon{position:absolute;right:22px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--gold);box-shadow:0 0 30px #d9b36a88}
+.pill{background:#ffffff1f;border:1px solid #ffffff22;border-radius:99px;padding:5px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.q{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 4px;text-align:center;font-size:12.5px;cursor:pointer;color:var(--tx);box-shadow:var(--sh)}
-.q .i{display:block;margin:0 auto 6px;font-size:26px;color:var(--ac)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 4px 11px;text-align:center;font-size:12.5px;cursor:pointer;color:var(--tx);box-shadow:var(--sh)}
+.q span{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 7px;border-radius:14px;background:var(--chip);color:var(--gr);font-size:22px}
 .wx{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.wx div{min-width:76px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 4px;font-size:13px}
-.wx b{display:block;font-size:12px;color:var(--mu);font-weight:500}.wx s{text-decoration:none;font-size:26px;display:block}.wx .rain{border-color:var(--ac)}
-.pc{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin:12px 0;overflow:hidden;box-shadow:var(--sh)}
-.ph{aspect-ratio:16/8;background:linear-gradient(135deg,var(--g1,#2f6b4f),var(--g2,#173f2e)) center/cover;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
-.ph.short{aspect-ratio:16/6;border-radius:12px;margin:8px 0}
-.ph .big{font-size:54px;opacity:.55}.ph.on .big{display:none}
-.ph .ic{position:absolute;left:10px;bottom:10px;background:#000a;border-radius:99px;padding:4px 10px;font-size:12px;display:flex;gap:5px;align-items:center}
-.fav{position:absolute;right:10px;top:10px;background:#000a;border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
-.fav.on{color:#ff6b6b}.fav.on .i{fill:#ff6b6b}
-.pb{padding:10px 14px 14px}.pb .row{margin:6px 0}
-.xm{background:linear-gradient(160deg,#6e1713,#b5382f);color:#fff;border-radius:20px;padding:18px;margin:14px 0;text-align:center;position:relative;overflow:hidden}
-.xm h2{margin:6px 0 2px;font-size:26px}.xm p{color:#ffd9d4}
-.lights{display:flex;justify-content:space-between;margin:-4px -4px 8px}
-.lights span{width:10px;height:10px;border-radius:50%;animation:tw 1.6s infinite}
+.wx div{min-width:78px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:9px 4px;font-size:13px;box-shadow:var(--sh)}
+.wx b{display:block;font-size:11.5px;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.5px}.wx .i{font-size:26px;margin:4px 0;color:var(--gold)}.wx .rain{border-color:var(--gr)}.wx .rain .i{color:var(--gr)}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:20px;margin:14px 0;overflow:hidden;box-shadow:var(--sh)}
+.ph{aspect-ratio:16/10;background:linear-gradient(135deg,var(--g1,#2f6b4f),var(--g2,#173f2e)) center/cover;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 38%,#000b)}
+.ph .big{font-size:60px;opacity:.35;position:relative;z-index:1}.ph.on .big{display:none}
+.ph h3{position:absolute;left:14px;right:60px;bottom:11px;z-index:2;color:#fff;font-size:20px;text-shadow:0 1px 8px #0008}
+.ph .lab{position:absolute;left:12px;top:12px;z-index:2;background:#0007;backdrop-filter:blur(6px);border-radius:99px;padding:4px 11px;font-size:11.5px;display:flex;gap:5px;align-items:center;letter-spacing:.4px;text-transform:uppercase}
+.fav{position:absolute;right:10px;top:10px;z-index:2;background:#0007;border:0;color:#fff;border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;display:grid;place-items:center}.fav.on{color:#ff7b7b}.fav.on .i{fill:#ff7b7b}
+.ph.short{aspect-ratio:16/6;border-radius:14px;margin:8px 0}.ph.short .lab{position:absolute;left:10px;bottom:9px;top:auto;z-index:2}
+.pb{padding:10px 16px 16px}.pb .row{margin:2px 0 6px}
+.xm{background:radial-gradient(circle at 50% 0,#a23027,#5a100d);color:#fff;border-radius:24px;padding:20px 18px;margin:14px 0;text-align:center;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.xm h2{margin:6px 0 2px;font-size:28px;color:#fff}.xm p{color:#ffd9d4}.xm .i{color:var(--gold)}
+.lights{display:flex;justify-content:space-between;margin:-6px -4px 10px}.lights span{width:9px;height:9px;border-radius:50%;animation:tw 1.6s infinite}
 .lights span:nth-child(3n){background:#ffd36b}.lights span:nth-child(3n+1){background:#7dffb0;animation-delay:.5s}.lights span:nth-child(3n+2){background:#ff8a80;animation-delay:1s}
-@keyframes tw{50%{opacity:.25}}
-.cnt{font-size:54px;font-weight:800;color:var(--gold);line-height:1}
-svg.map,iframe{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:16px}iframe{height:340px}
-.ex{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--bd);padding:6px 0;font-size:14px}.ex span{flex:1}
-.bar{height:10px;background:var(--chip);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gr)}
-.diary img{width:100%;border-radius:12px;margin-top:6px}
-.chk{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:15px;cursor:pointer}.chk .i{font-size:22px;color:var(--mu)}.chk.on .i{color:var(--gr)}.chk.on span{text-decoration:line-through;color:var(--mu)}
+@keyframes tw{50%{opacity:.25}}.cnt{font-family:var(--serif);font-size:58px;font-weight:700;color:var(--gold);line-height:1}
+svg.map,iframe{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:18px}iframe{height:340px}svg.map{height:auto}
+.ex{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--bd);padding:7px 0;font-size:14px}.ex>span{flex:1}
+.bar{height:9px;background:var(--chip);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gr);border-radius:9px}
+.diary img{width:100%;border-radius:14px;margin-top:8px}
+.chk{display:flex;gap:11px;align-items:center;padding:8px 0;font-size:15px;cursor:pointer}.chk .i{font-size:22px;color:var(--mu)}.chk.on .i{color:var(--gr)}.chk.on span{text-decoration:line-through;color:var(--mu)}
+.it{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--bd);font-size:14.5px}.it:last-of-type{border:0}
+.it .sl{flex:none;width:58px;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);background:var(--chip);border:0;border-radius:8px;padding:4px 0;cursor:pointer}
+.it>span{flex:1}.it button.ib{border:0;background:none;color:var(--mu);cursor:pointer;font-size:17px;padding:4px}
+.warn{background:#b8893a22;border-left:3px solid var(--gold);padding:6px 10px;border-radius:8px;font-size:13px;margin-top:8px}
 #splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#1f5a43,#0a2218);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s}
-#splash.out{opacity:0;pointer-events:none}
-#splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 40px #0008;animation:pop .9s ease both}
-#splash h1{font-size:32px;margin:18px 0 4px;animation:up .9s .3s ease both}
-#splash p{color:#cfe3d8;margin:0 0 26px;animation:up .9s .5s ease both}
-#splash button{background:var(--gold);color:#3b2a00;border:0;border-radius:99px;padding:12px 30px;font-size:16px;font-weight:700;animation:up .9s .7s ease both;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}#splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 40px #0008;animation:pop .9s ease both}
+#splash h1{font-size:34px;margin:18px 0 4px;animation:up .9s .3s ease both}#splash p{color:#cfe3d8;margin:0 0 26px;animation:up .9s .5s ease both;letter-spacing:.5px}
+#splash button{background:var(--gold);color:#2a1d00;border:0;border-radius:99px;padding:12px 32px;font-size:16px;font-weight:700;animation:up .9s .7s ease both;cursor:pointer;letter-spacing:.5px}
 .sn{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes pop{from{transform:scale(.5);opacity:0}}@keyframes up{from{transform:translateY(16px);opacity:0}}@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -80,14 +82,10 @@ svg.map,iframe{width:100%;background:var(--card);border:1px solid var(--bd);bord
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite"></defs></svg>
 <div id="splash"><img src="icon.svg" alt=""><h1>Family Trip<br>Gramado</h1><p>Sua viagem em família pela Serra Gaúcha</p><button id="go">Começar</button></div>
-<header><img src="icon.svg" alt=""><div><h1>Family Trip Gramado</h1><small>Gramado · Canela · Nova Petrópolis</small></div></header>
+<header><img src="icon.svg" alt=""><div><h1>Family Trip Gramado</h1><small>Gramado · Canela · Nova Petrópolis</small></div><span class="pill" id="off" hidden></span></header>
 <main>
-<section class="tab" id="t-home"></section>
-<section class="tab" id="t-rot"></section>
-<section class="tab" id="t-exp"></section>
-<section class="tab" id="t-nat"></section>
-<section class="tab" id="t-map"></section>
-<section class="tab" id="t-more"></section>
+<section class="tab" id="t-home"></section><section class="tab" id="t-rot"></section><section class="tab" id="t-exp"></section>
+<section class="tab" id="t-nat"></section><section class="tab" id="t-map"></section><section class="tab" id="t-more"></section>
 </main>
 <nav id="nav"></nav>
 
@@ -96,51 +94,72 @@ svg.map,iframe{width:100%;background:var(--card);border:1px solid var(--bd);bord
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* ===== Ícones: um objeto por conceito (sprite SVG) ===== */
+/* ===== Ícones (traço fino, um por conceito) ===== */
 class Icons{
- static P={home:"M3 11l9-8 9 8v10H3z M9 21v-6h6v6",cal:"M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4",compass:"M12 3a9 9 0 100 18 9 9 0 000-18z M15.5 8.5l-2 5-5 2 2-5z",
- tree:"M12 3l5 7h-3l4 6H6l4-6H7z M12 16v5",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",dots:"M5 12h.01 M12 12h.01 M19 12h.01",
- heart:"M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z",fork:"M7 3v8 M4 3v5a3 3 0 006 0V3 M7 11v10 M17 3c-2 2-3 5-3 8h3v10",
- cup:"M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z M17 9h2a2 2 0 010 5h-2 M7 3v2 M11 3v2",bed:"M3 18V6 M3 14h18v4 M21 14v-2a3 3 0 00-3-3h-7v5",
- kid:"M12 3a9 9 0 100 18 9 9 0 000-18z M8 14c1 2 3 3 4 3s3-1 4-3 M9 9.5h.01 M15 9.5h.01",snow:"M12 2v20 M4.5 7l15 10 M19.5 7l-15 10",
- mount:"M3 20l6-11 4 6 3-4 5 9z",church:"M12 2v4 M10 4h4 M5 21V11l7-5 7 5v10z M10 21v-5h4v5",bag:"M5 8h14l-1 13H6z M9 8a3 3 0 016 0",
- ferris:"M12 3a7 7 0 100 14 7 7 0 000-14z M12 3v14 M5 10h14 M7 5l10 10 M17 5L7 15 M8 21l4-4 4 4",wallet:"M3 7h16a2 2 0 012 2v10H5a2 2 0 01-2-2z M3 7l12-3v3 M16 14h2",
- check:"M4 12l5 5L20 6",box:"M4 4h16v16H4z",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",
- share:"M4 12v8h16v-8 M12 3v13 M7 8l5-5 5 5",pin:"M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z M12 12a2 2 0 100-4 2 2 0 000 4",nav:"M3 11l18-8-8 18-2-8z",
- plus:"M12 5v14 M5 12h14",trash:"M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14",cam:"M3 8h4l2-3h6l2 3h4v12H3z M12 17a4 4 0 100-8 4 4 0 000 8z",
+ static P={home:"M3 11l9-8 9 8 M5 9.5V21h14V9.5 M10 21v-6h4v6",cal:"M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z M16 2v4 M8 2v4 M3 10h18",
+ compass:"M12 3a9 9 0 100 18 9 9 0 000-18z M15.5 8.5l-2 5-5 2 2-5z",tree:"M12 3l4.5 6H14l4 5.5H6l4-5.5H7.5z M12 14.5V21 M9 21h6",
+ map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14",dots:"M5 12h.01 M12 12h.01 M19 12h.01",heart:"M12 20.5s-8-4.8-8-10.8A4.4 4.4 0 0112 7a4.4 4.4 0 018 2.7c0 6-8 10.8-8 10.8z",
+ fork:"M7 3v7 M4 3v4.5a3 3 0 006 0V3 M7 10v11 M17 3c-2 2-3 5-3 8h3v10",cup:"M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z M17 9h2a2 2 0 010 4.5h-2 M7 3v2 M11 3v2",
+ bed:"M3 19V5 M3 15h18v4 M21 15v-2.5a3 3 0 00-3-3h-8V15 M6.5 12.5h.01",kid:"M12 3a9 9 0 100 18 9 9 0 000-18z M8 14c1 2 3 3 4 3s3-1 4-3 M9 9.5h.01 M15 9.5h.01",
+ snow:"M12 2v20 M4.5 7l15 10 M19.5 7l-15 10 M9.5 3.5L12 6l2.5-2.5 M9.5 20.5L12 18l2.5 2.5",mount:"M2 20l7-12 4 6 3-4 6 10z M9 8l-2 3.5 2-1 1.5 1.5",
+ church:"M12 2v4 M10 4h4 M5 21V11l7-5 7 5v10z M10 21v-5h4v5",bag:"M5 8h14l-1 13H6z M9 8V6a3 3 0 016 0v2",ferris:"M12 3a7 7 0 100 14 7 7 0 000-14z M12 3v14 M5 10h14 M8 21l4-4 4 4",
+ wallet:"M3 7h16a2 2 0 012 2v10H5a2 2 0 01-2-2z M3 7l12-3v3 M16 14h2",check:"M4 12.5l5 5L20 6.5",box:"M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z",
+ phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",share:"M4 12v8h16v-8 M12 3v13 M7 8l5-5 5 5",pin:"M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z M12 12a2.2 2.2 0 100-4.4 2.2 2.2 0 000 4.4z",
+ nav:"M3 11l18-8-8 18-2-8z",plus:"M12 5v14 M5 12h14",trash:"M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14",cam:"M3 8h4l2-3h6l2 3h4v12H3z M12 17a4 4 0 100-8 4 4 0 000 8z",
  book:"M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z M20 4h-7v16h7z",suit:"M5 8h14v12H5z M9 8V5h6v3 M9 12v4 M15 12v4",gift:"M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7C9 7 8 3 11 3s1 4 1 4 0-4 3-4 2 4-3 4",
  warn:"M12 3l10 18H2z M12 10v5 M12 18h.01",sun:"M12 8a4 4 0 100 8 4 4 0 000-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5",
- star:"M12 3l2.7 6 6.3.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.3 9z"};
+ star:"M12 3l2.7 6 6.3.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.3 9z",user:"M12 12a4 4 0 100-8 4 4 0 000 8z M4 21a8 8 0 0116 0",
+ rocket:"M12 2c3 2 5 6 5 10l-2 3H9l-2-3c0-4 2-8 5-10z M12 10a1.4 1.4 0 100 .01 M9 15l-2 4 3-1 M15 15l2 4-3-1 M10.5 18.5c0 1.5.5 2.5 1.5 3.5 1-1 1.5-2 1.5-3.5",
+ car:"M4 16v-4l2-5h12l2 5v4z M4 16v2.5 M20 16v2.5 M4 12h16 M7.5 14.5h.01 M16.5 14.5h.01",train:"M6 3h12v13H6z M6 10h12 M9 13h.01 M15 13h.01 M8 21l2-5 M16 21l-2-5",
+ moto:"M5 18a3 3 0 100-.01 M19 18a3 3 0 100-.01 M8 18h5l3-6h-4 M14 8h3l2 5 M10 12l-3-3h-2",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 15a3 3 0 100-6 3 3 0 000 6z",
+ cable:"M3 5l18 5 M12 7.5V11 M7 11h10v8H7z M10 14.5h.01 M14 14.5h.01",leaf:"M5 19C5 10 10 5 20 4c0 10-5 15-14 15z M5 19l8-8",music:"M9 18V5l12-2v13 M9 18a3 3 0 11-6 0 3 3 0 016 0z M21 16a3 3 0 11-6 0 3 3 0 016 0z",
+ shirt:"M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z",castle:"M4 21V8l2-1v3h2V7l2-1v4h4V6l2 1v3h2V7l2 1v13z M10 21v-5h4v5",
+ up:"M12 19V5 M6 11l6-6 6 6",down:"M12 5v14 M6 13l6 6 6-6",edit:"M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4",wifioff:"M2 8.5a15 15 0 0120 0 M5 12.5a10 10 0 0114 0 M8.5 16a5 5 0 017 0 M12 19.5h.01 M3 3l18 18",
+ download:"M12 3v12 M7 11l5 5 5-5 M4 20h16",refresh:"M20 11a8 8 0 00-14-4L4 9 M4 4v5h5 M4 13a8 8 0 0014 4l2-2 M20 20v-5h-5",
+ "w-ce":"M12 8a4 4 0 100 8 4 4 0 000-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5",
+ "w-nu":"M7 18a4 4 0 01-.5-8A6 6 0 0118 11a3.5 3.5 0 01-1 7z","w-pc":"M12 3v1.5 M4.5 6l1 1 M2.5 12H4 M19.5 6l-1 1 M8.5 12a3.5 3.5 0 015.5-2.7 M8 21a3.5 3.5 0 01-.4-7 5 5 0 019.6 1.4A3 3 0 0116.5 21z",
+ "w-ch":"M7 15a4 4 0 01-.5-8A6 6 0 0118 8a3.5 3.5 0 01-1 7z M8 18v3 M12 18v3.5 M16 18v3","w-lo":"M7 15a4 4 0 01-.5-8A6 6 0 0118 8a3.5 3.5 0 01-1 7z M9 18v1.5 M13 18v1.5 M17 18v1.5",
+ "w-tr":"M7 14a4 4 0 01-.5-8A6 6 0 0118 7a3.5 3.5 0 01-1 7z M12.5 13l-2.5 4h4l-2.5 4","w-ne":"M12 3v18 M4.5 7.5l15 9 M19.5 7.5l-15 9","w-ev":"M4 8h16 M6 12h12 M4 16h16"};
  static mount(){$("sprite").innerHTML=Object.entries(Icons.P).map(([k,d])=>`<symbol id="i-${k}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`).join("")}
  static i(n,s){return `<svg class="i"${s?` style="font-size:${s}px"`:""}><use href="#i-${n}"/></svg>`}
 }
 const I=Icons.i;
 
-/* ===== Armazenamento ===== */
 class Store{
  static get(k,d){try{const v=localStorage.getItem("ft:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
  static set(k,v){try{localStorage.setItem("ft:"+k,JSON.stringify(v));return true}catch(e){return false}}
 }
 
-/* ===== Fotos (Wikipédia/Wikimedia, carregadas sob demanda) ===== */
+/* ===== Fotos: Wikipédia/Wikimedia, guardadas no aparelho para uso offline ===== */
 class Photos{
  static cache=Store.get("ph",{});
  static io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Photos.io.unobserve(e.target);Photos.load(e.target)}}),{rootMargin:"250px"});
  static hydrate(root){root.querySelectorAll(".ph[data-q]").forEach(el=>Photos.io.observe(el))}
- static async load(el){
-  const q=el.dataset.q;if(!q)return;let u=Photos.cache[q];
+ static async url(q){
+  let u=Photos.cache[q];
   if(u===undefined){
    try{const r=await fetch("https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=700&gsrsearch="+encodeURIComponent(q));
     const pg=Object.values((await r.json()).query?.pages||{}).sort((a,b)=>a.index-b.index);
-    u=(pg.find(p=>p.thumbnail)||{thumbnail:{source:""}}).thumbnail.source;Photos.cache[q]=u;Store.set("ph",Photos.cache)}catch(e){return}
+    u=(pg.find(p=>p.thumbnail)||{thumbnail:{source:""}}).thumbnail.source;Photos.cache[q]=u;Store.set("ph",Photos.cache)}catch(e){return ""}
   }
-  if(u){const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.classList.add("on")};im.src=u}
+  return u;
  }
+ static async blob(u){
+  try{const c=await caches.open("ft-photos");let r=await c.match(u);
+   if(!r){const f=await fetch(u);if(!f.ok)throw 0;await c.put(u,f.clone());r=f}
+   return URL.createObjectURL(await r.blob())}catch(e){return u}
+ }
+ static async load(el){
+  const q=el.dataset.q;if(!q)return;const u=await Photos.url(q);if(!u)return;const b=await Photos.blob(u);
+  const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${b}")`;el.classList.add("on")};im.src=b;
+ }
+ static async preload(cb){const qs=[...new Set(ITEMS.map(p=>p.q).filter(Boolean))];let n=0;for(const q of qs){const u=await Photos.url(q);if(u)await Photos.blob(u);cb(++n,qs.length)}}
+ static async count(){try{return (await (await caches.open("ft-photos")).keys()).length}catch(e){return 0}}
 }
 
 /* ===== Dados ===== */
-const KIND={see:{n:"Passeios",g:["#2f6b4f","#173f2e"]},eat:{n:"Comer",g:["#b5382f","#6e1713"]},stay:{n:"Hotéis",g:["#3b5a8c","#1d2f4d"]}};
-const TYPE={nature:["mount","Natureza"],park:["ferris","Parque"],culture:["church","Cultura"],shop:["bag","Compras"],food:["fork","Restaurante"],cafe:["cup","Café"],hotel:["bed","Hospedagem"]};
+const KIND={see:{n:"Passeios",g:["#2f6b4f","#173f2e"]},mus:{n:"Museus",g:["#6a4c93","#33214f"]},eat:{n:"Comer",g:["#b5382f","#6e1713"]},stay:{n:"Hotéis",g:["#3b5a8c","#1d2f4d"]}};
+const TYPE={nature:["mount","Natureza"],park:["ferris","Parque"],culture:["church","Cultura"],shop:["bag","Compras"],food:["fork","Restaurante"],cafe:["cup","Café"],hotel:["bed","Hospedagem"],wax:["user","Museu de cera"],space:["rocket","Espaço"],auto:["car","Automóveis"],train:["train","Vapor"],moto:["moto","Motos"],view:["eye","Mirante"],cable:["cable","Bondinho"],leaf:["leaf","Olival"],music:["music","Música"],fashion:["shirt","Moda"],castle:["castle","Castelo"]};
 /* kind,tipo,nome,cidade,custo,crianças,coberto,lat,lng,descrição,busca-foto */
 const RAW=[
 ["see","nature","Lago Negro","Gramado",0,1,0,-29.3813,-50.8767,"Pedalinho em meio à floresta de acácias. Caminhar é gratuito.","Lago Negro Gramado"],
@@ -156,7 +175,17 @@ const RAW=[
 ["see","nature","Parque do Caracol","Canela",2,1,0,-29.3180,-50.8530,"Cascata de 131 m e trilhas na mata.","Parque Estadual do Caracol"],
 ["see","park","Alpen Park","Canela",3,1,0,-29.3350,-50.8130,"Tirolesa, toboágua alpino e aventura.","Alpen Park Canela"],
 ["see","park","Aldeia do Papai Noel","Gramado",2,1,0,-29.3640,-50.8700,"Casa do Papai Noel e atividades de Natal.","Natal Luz Gramado"],
-["see","culture","Museu de Cera Dreamland","Gramado",2,1,1,-29.3790,-50.8700,"Museu coberto, bom para dias de chuva.","Dreamland Museu de Cera Gramado"],
+["mus","wax","Museu de Cera Dreamland","Gramado",2,1,1,-29.3790,-50.8700,"Réplicas de artistas e personagens famosos. Coberto, bom na chuva.","Dreamland Museu de Cera Gramado"],
+["mus","space","Space Adventure (Museu da NASA)","Canela",3,1,1,-29.3690,-50.8400,"Artefatos originais da NASA, simuladores e salas imersivas. O planetário tem ingresso à parte.","Space Adventure Canela"],
+["mus","auto","Museu do Automóvel","Gramado",2,1,1,-29.3720,-50.8470,"Carros históricos e atividades interativas para adultos e crianças.","Museu do Automóvel Gramado"],
+["mus","moto","Harley Motor Show","Gramado",2,0,1,-29.3745,-50.8500,"Museu temático de motos Harley-Davidson, com ambientação de bar americano.","Harley Motor Show"],
+["mus","train","Mundo a Vapor","Canela",2,1,1,-29.3700,-50.8370,"Museu temático sobre máquinas e locomotivas a vapor.","Mundo a Vapor Canela"],
+["mus","music","Museu dos Beatles","Canela",2,0,1,-29.3680,-50.8210,"Museu temático sobre a banda, para fãs de todas as idades.","Museu dos Beatles Canela"],
+["mus","fashion","Museu da Moda","Canela",2,0,1,-29.3670,-50.8310,"Museu temático sobre moda, na rota entre Gramado e Canela.","Museu da Moda Canela"],
+["see","view","Skyglass Canela","Canela",3,1,0,-29.3470,-50.8330,"Plataforma de vidro suspensa com vista do vale.","Skyglass Canela"],
+["see","cable","Bondinhos Aéreos","Gramado",3,1,0,-29.3600,-50.8590,"Passeio de bondinho com vista para a serra.","Bondinhos Aéreos Gramado"],
+["see","leaf","Olivas de Gramado","Gramado",1,0,0,-29.3500,-50.8740,"Olival com azeites e paisagem. Confirme a visitação.","Olivas de Gramado"],
+["see","castle","Castelinho Caracol","Canela",1,1,1,-29.3290,-50.8570,"Casarão em estilo alemão com café colonial. Confirme horários.","Castelinho Caracol"],
 ["see","culture","Vila Germânica","Nova Petrópolis",1,1,0,-29.3745,-51.1139,"Parque com cultura alemã e Aldeia do Imigrante.","Parque Aldeia do Imigrante Nova Petrópolis"],
 ["see","shop","Fábricas de chocolate","Gramado",1,1,1,-29.3770,-50.8730,"Degustação e compras (várias fábricas no centro).","Chocolate de Gramado"],
 ["eat","cafe","Café Colonial Bela Vista","Gramado",2,1,1,0,0,"Mesa farta de frios, bolos e quentes. Substitui uma refeição.","Café colonial"],
@@ -173,7 +202,7 @@ const RAW=[
 ["stay","hotel","Pousadas fora do centro","Gramado",1,1,1,0,0,"Bairros afastados costumam ser mais em conta; avalie o transporte.",""],
 ["stay","hotel","Aluguel por temporada","Gramado",2,1,1,0,0,"Cozinha ajuda a economizar com crianças e grupos.",""]];
 const ITEMS=RAW.map((r,n)=>({id:"p"+n,kind:r[0],type:r[1],name:r[2],city:r[3],cost:r[4],kids:r[5],cov:r[6],lat:r[7],lng:r[8],desc:r[9],q:r[10]}));
-const SEE=ITEMS.filter(p=>p.kind==="see");
+const SEE=ITEMS.filter(p=>p.lat!==0);
 const byName=n=>ITEMS.find(p=>p.name===n);
 const KIDTIPS=["Mini Mundo: evite os horários de pico.","Snowland: plano B perfeito na chuva. Veja a altura mínima.","Aldeia do Papai Noel: vá no fim da tarde.","Alpen Park: confirme limites de idade e altura.","Leve lanche e água: filas no Natal Luz demoram.","Carrinho leve: há ladeiras em muitas calçadas."];
 const TH=[
@@ -182,10 +211,14 @@ const TH=[
 {n:"Aventura e natureza",s:["Parque Knorr","Alpen Park","Aldeia do Papai Noel"],m:"Parque Knorr com calma",a:"Alpen Park (tirolesa, toboágua)",ni:"Café colonial no Bela Vista",k:"Parque Knorr é o mais tranquilo para pequenos.",c:"$$$"},
 {n:"Nova Petrópolis",s:["Vila Germânica"],m:"Estrada até Nova Petrópolis",a:"Vila Germânica e Aldeia do Imigrante",ni:"Sopa de capeletti em cantina local",k:"Espaço aberto para brincar.",c:"$"},
 {n:"Chocolate e café",s:["Rua Torta","Fábricas de chocolate","Rua Coberta"],m:"Fábricas de chocolate e degustação",a:"Café colonial farto e Rua Torta",ni:"Compras na Rua Coberta",k:"Criança adora ver o chocolate sendo feito.",c:"$$"},
+{n:"Museus e curiosidades",s:["Museu de Cera Dreamland","Museu do Automóvel","Space Adventure (Museu da NASA)"],m:"Museu do Automóvel",a:"Space Adventure (museu da NASA)",ni:"Jantar tranquilo no centro",k:"Space Adventure e Automóvel têm atividades interativas.",c:"$$$"},
+{n:"Estrada dos museus",s:["Harley Motor Show","Mundo a Vapor","Museu dos Beatles"],m:"Harley Motor Show",a:"Mundo a Vapor e Museu dos Beatles",ni:"Fondue ou café colonial",k:"Mundo a Vapor costuma agradar aos pequenos.",c:"$$"},
+{n:"Mirantes e voo",s:["Skyglass Canela","Bondinhos Aéreos","Olivas de Gramado"],m:"Skyglass Canela",a:"Bondinhos Aéreos e Olivas de Gramado",ni:"Jantar com vista no centro",k:"Confira altura mínima e restrições de idade.",c:"$$$"},
 {n:"Bichos e lagos",s:["Gramadozoo","Lago Joaquina Rita Bier","Igreja Matriz São Pedro"],m:"Gramadozoo",a:"Lago Joaquina Rita Bier e Igreja Matriz",ni:"Lanche e chocolate quente no centro",k:"Zoológico encanta os pequenos.",c:"$$"}];
 const TI=[
 {n:"Chuva: neve e museus",s:["Snowland","Museu de Cera Dreamland","Rua Coberta"],m:"Snowland (neve coberta)",a:"Museu de Cera Dreamland",ni:"Jantar tranquilo e chocolate quente",k:"Snowland é o plano B perfeito para as crianças.",c:"$$$"},
 {n:"Chuva: sabores",s:["Fábricas de chocolate","Rua Coberta","Belle du Jour"],m:"Fábricas de chocolate e cafés",a:"Rua Coberta: compras e lanches",ni:"Fondue na Belle du Jour",k:"Chocolate e Rua Coberta funcionam sem molhar.",c:"$$"},
+{n:"Chuva: museus",s:["Space Adventure (Museu da NASA)","Museu do Automóvel","Museu de Cera Dreamland"],m:"Space Adventure (museu da NASA)",a:"Museu do Automóvel e Dreamland",ni:"Fondue ou café colonial",k:"Tudo coberto e interativo para as crianças.",c:"$$$"},
 {n:"Chuva: Canela",s:["Catedral de Pedra","Rua Coberta"],m:"Catedral de Pedra e cafés de Canela",a:"Lojas e galerias cobertas",ni:"Jantar e vinho em Gramado",k:"Leve capas para trechos curtos a pé.",c:"$$"}];
 const NL=["Centro iluminado, Rua Coberta e chocolate quente.","Aldeia do Papai Noel e jantar de fondue.","Canela iluminada e Catedral de Pedra.","Café colonial e passeio pelas decorações da Rua Torta."];
 const BAG=["Casaco e gorro","Capa de chuva","Calçado confortável","Documentos e RG das crianças","Carregador e power bank","Remédios de uso pessoal","Protetor solar","Lanches para o carro","Brinquedo ou livro para as crianças","Dinheiro e cartões"];
@@ -194,17 +227,18 @@ const CATS=["Hospedagem","Comida","Passeios","Transporte","Compras","Outros"];
 /* ===== Clima ===== */
 class Weather{
  static data=[["2026-12-16",24.8,14.8,20,"pc"],["2026-12-17",27.6,17,10,"ce"],["2026-12-18",28.9,18.2,15,"ch"],["2026-12-19",22.3,17.1,30,"lo"],["2026-12-20",25,18.3,15,"nu"],["2026-12-21",27.5,20.2,75,"tr"],["2026-12-22",24.7,19.1,85,"tr"],["2026-12-23",23.5,19.3,85,"ch"]];
- static src="exemplo";static IC={pc:"⛅",ce:"☀️",ch:"🌧️",lo:"🌦️",nu:"☁️",tr:"⛈️",ne:"❄️",ev:"🌫️"};
+ static src="exemplo";
+ static ic(k,s){return I("w-"+k,s)}
  static code(c){return c===0?"ce":c<=2?"pc":c===3?"nu":c<=48?"ev":c<=57?"lo":c<=67?"ch":c<=77?"ne":c<=82?"ch":"tr"}
  static async load(){
   try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-29.3746&longitude=-50.8764&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=8");
    const d=(await r.json()).daily;Weather.data=d.time.map((t,i)=>[t,d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]||0,Weather.code(d.weathercode[i])]);Weather.src="ao vivo";Store.set("wx",Weather.data)}
   catch(e){const c=Store.get("wx",null);if(c){Weather.data=c;Weather.src="salva"}}
-  App.renderHome();App.renderRoteiro();
+  App.sync();App.renderHome();App.renderRoteiro();
  }
  static on(d){return Weather.data.find(x=>x[0]===d)}
  static strip(){const n={"ao vivo":"Previsão ao vivo (Open-Meteo).",salva:"Sem internet: última previsão salva.",exemplo:"Sem internet: previsão de exemplo."}[Weather.src];
-  return `<div class="wx">${Weather.data.map(w=>`<div class="${w[3]>=50?"rain":""}"><b>${App.fmt(w[0],{weekday:"short",day:"numeric"})}</b><s>${Weather.IC[w[4]]}</s>${Math.round(w[1])}° / ${Math.round(w[2])}°<br><b>💧 ${w[3]}%</b></div>`).join("")}</div><div class="note">${n}</div>`}
+  return `<div class="wx">${Weather.data.map(w=>`<div class="${w[3]>=50?"rain":""}"><b>${App.fmt(w[0],{weekday:"short",day:"numeric"})}</b>${Weather.ic(w[4])}${Math.round(w[1])}° / ${Math.round(w[2])}°<br><b>${I("w-ch",11)} ${w[3]}%</b></div>`).join("")}</div><div class="note">${n}</div>`}
 }
 
 /* ===== Mapa ===== */
@@ -213,83 +247,99 @@ class MapView{
  static X(l){return (l+51.16)/0.38*340+10}static Y(l){return (-29.28-l)/0.14*270+15}
  static dist(a,b,c,d){const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))}
  static locate(){const n=$("locn");try{if(!navigator.geolocation){n.textContent="Localização indisponível.";return}
-  navigator.geolocation.watchPosition(p=>{MapView.me={lat:p.coords.latitude,lng:p.coords.longitude};n.textContent="Seguindo você.";MapView.render()},()=>{n.textContent="Sem permissão de localização."},{enableHighAccuracy:true})}catch(e){n.textContent="Localização indisponível."}}
+  navigator.geolocation.watchPosition(p=>{MapView.me={lat:p.coords.latitude,lng:p.coords.longitude};MapView.render()},()=>{n.textContent="Sem permissão de localização."},{enableHighAccuracy:true})}catch(e){n.textContent="Localização indisponível."}}
  static render(){
   const p=SEE[MapView.ci],me=MapView.me;let box;
-  if(MapView.real)box=`<iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lng-.04},${p.lat-.025},${p.lng+.04},${p.lat+.025}&layer=mapnik&marker=${p.lat},${p.lng}"></iframe><div class="row" style="margin-top:8px">${SEE.map((q,i)=>App.chip(q.name,"sel",{i},i===MapView.ci)).join("")}</div>`;
-  else{let s='<text x="10" y="292" font-size="9" fill="currentColor" opacity=".6">Mapa esquemático (aproximado)</text>';
-   s+=SEE.map((q,i)=>`<g data-act="sel" data-i="${i}" style="cursor:pointer"><circle cx="${MapView.X(q.lng)}" cy="${MapView.Y(q.lat)}" r="${MapView.ci===i?9:7}" fill="${MapView.ci===i?"#b5382f":"#2f7d5b"}"/><text x="${MapView.X(q.lng)}" y="${MapView.Y(q.lat)+3.5}" font-size="9" fill="#fff" text-anchor="middle">${i+1}</text></g>`).join("");
+  if(MapView.real)box=`<iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lng-.04},${p.lat-.025},${p.lng+.04},${p.lat+.025}&layer=mapnik&marker=${p.lat},${p.lng}"></iframe>`;
+  else{let s='<text x="10" y="292" font-size="9" fill="currentColor" opacity=".6">Mapa esquemático (posições aproximadas)</text>';
+   s+=SEE.map((q,i)=>`<g data-act="sel" data-i="${i}" style="cursor:pointer"><circle cx="${MapView.X(q.lng)}" cy="${MapView.Y(q.lat)}" r="${MapView.ci===i?9:6.5}" fill="${MapView.ci===i?"#8c2f2a":"#2f7d5b"}" stroke="#fff" stroke-width="1"/>${MapView.ci===i?`<text x="${MapView.X(q.lng)}" y="${MapView.Y(q.lat)+3.5}" font-size="9" fill="#fff" text-anchor="middle">${i+1}</text>`:""}</g>`).join("");
    if(me&&me.lat<-29.28&&me.lat>-29.42&&me.lng>-51.16&&me.lng<-50.78)s+=`<circle cx="${MapView.X(me.lng)}" cy="${MapView.Y(me.lat)}" r="6" fill="#2b7bff" stroke="#fff" stroke-width="2"/>`;
    box=`<svg class="map" viewBox="0 0 360 300">${s}</svg>`}
   const d=me?" · a "+MapView.dist(me.lat,me.lng,p.lat,p.lng).toFixed(1)+" km de você":"";
   $("t-map").innerHTML=`<h2>Mapa e deslocamento</h2><div class="row"><button class="btn" data-act="loc">${I("pin")} Minha localização</button><span class="note" id="locn">${me?"Seguindo você.":""}</span></div>
   <div class="row" style="margin:10px 0">${App.chip("Esquema","real",{v:0},!MapView.real)}${App.chip("Mapa real","real",{v:1},MapView.real)}</div>${box}
-  <div class="card"><h3>${MapView.ci+1}. ${esc(p.name)}</h3><div class="b">${p.city}${d}</div><p style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="${App.route(p)}">${I("nav")} Abrir rota ao vivo</a></p></div>
-  <div class="card"><h3>Como se locomover</h3><div class="b">• Gramado a Canela: cerca de 8 km, 15 a 25 min de carro.</div><div class="b">• Apps de transporte e táxi funcionam na região.</div><div class="b">• Centro e Rua Coberta: ótimo a pé.</div><div class="b">• No Natal Luz, estacionamentos lotam: chegue cedo.</div></div>`;
+  <div class="row sc" style="margin-top:8px">${SEE.map((q,i)=>App.chip(esc(q.name),"sel",{i},i===MapView.ci)).join("")}</div>
+  <div class="card"><h3>${I("pin")} ${esc(p.name)}</h3><div class="b">${p.city}${d}</div><p style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="${App.route(p)}">${I("nav")} Abrir rota ao vivo</a></p></div>
+  <div class="card"><h3>${I("car")} Como se locomover</h3><div class="b">• Gramado a Canela: cerca de 8 km, 15 a 25 min de carro.</div><div class="b">• Muitos museus ficam na estrada entre as duas cidades (RS-235).</div><div class="b">• Apps de transporte e táxi funcionam na região.</div><div class="b">• Centro e Rua Coberta: ótimo a pé.</div></div>`;
  }
 }
 
 /* ===== Aplicativo ===== */
+const SL=["Manhã","Tarde","Noite"];
 class App{
- static S={tab:"home",kids:false,bud:false,nl:false,kind:"see",cost:0,cov:false,q:"",more:"gastos",d1:"",d2:""};
- static fav=Store.get("fav",[]);
+ static S={tab:"home",kids:false,bud:false,nl:false,kind:"see",cost:0,cov:false,q:"",more:"gastos",d1:"",d2:"",add:-1};
+ static fav=Store.get("fav",[]);static days=Store.get("plan",[]);
  static fmt(d,o){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",Object.assign({timeZone:"UTC"},o))}
- static route(p){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(p.name+", "+p.city+", RS")}
+ static route(p){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(p.name.replace(/ \(.*\)/,"")+", "+p.city+", RS")}
  static chip(t,act,data,on){return `<button class="chip${on?" on":""}" data-act="${act}"${Object.entries(data||{}).map(([k,v])=>` data-${k}="${esc(v)}"`).join("")}>${t}</button>`}
  static cost(n){return n?"$".repeat(n):"Grátis"}
  static iso(o){const d=new Date();d.setDate(d.getDate()+o);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+ static hydrate(el){Photos.hydrate(el)}
  static card(p){
   const [ic,tn]=TYPE[p.type],g=KIND[p.kind].g,f=App.fav.includes(p.id);
   const link=p.kind==="stay"?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", "+p.city+", RS"):App.route(p);
-  return `<article class="pc"><div class="ph" style="--g1:${g[0]};--g2:${g[1]}" data-q="${esc(p.q)}">${I(ic)?`<span class="big">${I(ic,54)}</span>`:""}<span class="ic">${I(ic)} ${tn}</span><button class="fav${f?" on":""}" data-act="fav" data-id="${p.id}" aria-label="Favoritar">${I("heart")}</button></div>
-  <div class="pb"><h3>${esc(p.name)}</h3><div class="row"><span class="tag">${App.cost(p.cost)}</span><span class="tag">${p.city}</span>${p.cov?'<span class="tag">☂️ coberto</span>':""}${p.kids?'<span class="tag">👶 crianças</span>':""}</div><div class="b">${esc(p.desc)}</div>
+  return `<article class="pc"><div class="ph" style="--g1:${g[0]};--g2:${g[1]}" data-q="${esc(p.q)}"><span class="big">${I(ic,60)}</span><span class="lab">${I(ic)} ${tn}</span><button class="fav${f?" on":""}" data-act="fav" data-id="${p.id}" aria-label="Favoritar">${I("heart")}</button><h3>${esc(p.name)}</h3></div>
+  <div class="pb"><div class="row"><span class="tag">${App.cost(p.cost)}</span><span class="tag">${I("pin",12)} ${p.city}</span>${p.cov?`<span class="tag">${I("home",12)} coberto</span>`:""}${p.kids?`<span class="tag">${I("kid",12)} crianças</span>`:""}</div><div class="b">${esc(p.desc)}</div>
   <a class="btn s" target="_blank" rel="noopener" href="${link}">${I("nav")} ${p.kind==="stay"?"Ver no mapa":"Como chegar"}</a></div></article>`}
- static hydrate(el){Photos.hydrate(el)}
 
  static renderHome(){
   const w=Weather.data[0],n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x=new Date(n.getFullYear()+1,11,25);const d=Math.ceil((x-n)/864e5);
-  const Q=[["cal","Roteiro","rot"],["tree","Natal Luz","nat"],["kid","Crianças","kids"],["map","Mapa","map"],["wallet","Gastos","m:gastos"],["suit","Mala","m:mala"]];
-  $("t-home").innerHTML=`<div class="hero"><span class="big">${I("tree",110)}</span><h2>Boa viagem! 🏔️</h2><p>Sua família pela Serra Gaúcha</p><div class="row" style="margin-top:12px"><span class="pill">${Weather.IC[w[4]]} ${Math.round(w[2])}° a ${Math.round(w[1])}° hoje</span><span class="pill">🎄 ${d===0?"Hoje é Natal!":d+" dias para o Natal"}</span></div></div>
-  <div class="grid">${Q.map(q=>`<button class="q" data-act="quick" data-t="${q[2]}">${I(q[0])}${q[1]}</button>`).join("")}</div>
+  const Q=[["cal","Roteiro","rot"],["tree","Natal Luz","nat"],["kid","Crianças","kids"],["rocket","Museus","mus"],["wallet","Gastos","m:gastos"],["suit","Mala","m:mala"]];
+  $("t-home").innerHTML=`<div class="hero"><span class="moon"></span><h2>Boa viagem!</h2><p>Sua família pela Serra Gaúcha</p><div class="row" style="margin-top:14px"><span class="pill">${Weather.ic(w[4],16)} ${Math.round(w[2])}° a ${Math.round(w[1])}° hoje</span><span class="pill">${I("tree",16)} ${d===0?"Hoje é Natal!":d+" dias para o Natal"}</span></div>
+  <svg viewBox="0 0 360 96" preserveAspectRatio="none"><path d="M0 60L50 28l35 24 45-38 55 46 50-30 60 34 65-26v58H0z" fill="#ffffff14"/><path d="M0 78L60 46l40 26 50-30 60 38 55-28 95 34v8H0z" fill="#ffffff1f"/><path d="M0 92c60-14 120-6 180-10s130 6 180-2v16H0z" fill="#f7f4ee"/></svg></div>
+  <div class="grid">${Q.map(q=>`<button class="q" data-act="quick" data-t="${q[2]}"><span>${I(q[0])}</span>${q[1]}</button>`).join("")}</div>
   <h2>Previsão da semana</h2>${Weather.strip()}
   <div class="card"><h3>${I("sun")} Hoje, o que vestir?</h3><div class="b">${w[3]>=50?"Leve capa de chuva e casaco.":w[1]>=24?"Roupa leve de dia e casaco leve à noite.":"Camadas de roupa e casaco."}</div></div>
-  <h2>Destaques</h2>${["Lago Negro","Snowland","Catedral de Pedra"].map(n=>App.card(byName(n))).join("")}`;
+  <h2>Destaques</h2>${["Lago Negro","Space Adventure (Museu da NASA)","Snowland"].map(n=>App.card(byName(n))).join("")}`;
   App.hydrate($("t-home"));
  }
- static plan(){
-  const S=App.S,a=S.d1,b=S.d2;if(!a||!b||b<a)return null;
-  const days=[];for(let d=new Date(a+"T12:00:00Z");d<=new Date(b+"T12:00:00Z")&&days.length<10;d.setUTCDate(d.getUTCDate()+1))days.push(d.toISOString().slice(0,10));
-  let io=0,ii=0;return days.map((d,i)=>{const w=Weather.on(d),t=(w&&w[3]>=50)?TI[ii++%TI.length]:TH[io++%TH.length];return {d,w,t,i,night:S.nl?"🎄 "+NL[i%NL.length]:t.ni}});
+
+ /* --- roteiro editável --- */
+ static sync(){
+  const S=App.S,a=S.d1,b=S.d2;if(!a||!b||b<a){App.days=[];return}
+  const old=Object.fromEntries(App.days.map(x=>[x.d,x])),dates=[];
+  for(let d=new Date(a+"T12:00:00Z");d<=new Date(b+"T12:00:00Z")&&dates.length<10;d.setUTCDate(d.getUTCDate()+1))dates.push(d.toISOString().slice(0,10));
+  let io=0,ii=0;const pid=n=>(byName(n)||{}).id||null;
+  App.days=dates.map((d,i)=>{const w=Weather.on(d),t=(w&&w[3]>=50)?TI[ii++%TI.length]:TH[io++%TH.length],o=old[d];
+   if(o&&o.edited)return o;
+   return {d,n:t.n,c:t.c,k:t.k,edited:false,items:[{s:0,t:t.m,p:pid(t.s[0])},{s:1,t:t.a,p:t.s[1]?pid(t.s[1]):null},{s:2,t:S.nl?NL[i%NL.length]:t.ni,p:null}]}});
+  Store.set("plan",App.days);
  }
  static renderRoteiro(){
-  const S=App.S,P=App.plan();
-  const body=!P?'<div class="card">Escolha chegada e saída válidas.</div>':P.map(({d,w,t,i,night})=>{
-   const ph=byName(t.s[0]),url="https://www.google.com/maps/dir/"+t.s.map(x=>encodeURIComponent(x+" Gramado RS")).join("/");
-   return `<div class="card"><div class="row"><h3>Dia ${i+1} · ${App.fmt(d,{weekday:"short",day:"numeric",month:"short"})}</h3><span class="tag">${w?Weather.IC[w[4]]+" "+Math.round(w[1])+"° · 💧"+w[3]+"%":"sem previsão"}</span><span class="tag">${t.c}</span></div>
-   <div class="ph short" style="--g1:#2f6b4f;--g2:#173f2e" data-q="${esc(ph?ph.q:"Gramado")}"><span class="big">${I("compass",40)}</span><span class="ic">${esc(t.n)}</span></div>
-   <div class="b"><em>Manhã</em>${t.m}</div><div class="b"><em>Tarde</em>${t.a}</div><div class="b"><em>Noite</em>${night}</div>
-   ${S.kids?`<div class="kid">👶 ${t.k}</div>`:""}${S.bud?`<div class="kid">💰 Almoce executivo ou lanche na Rua Coberta e jante um café colonial.</div>`:""}
-   <p style="margin-top:8px"><a class="btn g s" target="_blank" rel="noopener" href="${url}">${I("nav")} Abrir rota do dia</a></p></div>`}).join("")+'<div class="note">Dias com chuva de 50% ou mais usam atrações cobertas. Sem previsão, o roteiro assume tempo bom.</div>';
+  const S=App.S,body=!App.days.length?'<div class="card">Escolha chegada e saída válidas.</div>':App.days.map((day,di)=>{
+   const w=Weather.on(day.d),ps=day.items.map(x=>x.p&&ITEMS.find(p=>p.id===x.p)).filter(Boolean),first=ps[0];
+   const url=ps.length?"https://www.google.com/maps/dir/"+[...new Set(ps.map(p=>p.name.replace(/ \(.*\)/,"")+" "+p.city+" RS"))].map(encodeURIComponent).join("/"):"";
+   const wet=w&&w[3]>=50&&ps.some(p=>!p.cov);
+   return `<div class="card"><div class="row"><h3 style="flex:1">Dia ${di+1} · ${App.fmt(day.d,{weekday:"short",day:"numeric",month:"short"})}</h3><span class="tag">${w?Weather.ic(w[4],14)+" "+Math.round(w[1])+"° · "+w[3]+"%":"sem previsão"}</span><span class="tag">${day.c}</span></div>
+   <div class="ph short" style="--g1:#2f6b4f;--g2:#173f2e" data-q="${esc(first?first.q:"Gramado")}"><span class="big">${I("compass",40)}</span><span class="lab">${esc(day.n)}${day.edited?" · editado":""}</span></div>
+   ${day.items.map((it,ii)=>{const p=it.p&&ITEMS.find(x=>x.id===it.p);return `<div class="it"><button class="sl" data-act="slot" data-di="${di}" data-ii="${ii}">${SL[it.s]}</button><span>${esc(it.t)}</span>${p?`<a class="ib" target="_blank" rel="noopener" href="${App.route(p)}" aria-label="Rota">${I("nav")}</a>`:""}<button class="ib" data-act="mv" data-di="${di}" data-ii="${ii}" data-dir="-1" aria-label="Subir">${I("up")}</button><button class="ib" data-act="mv" data-di="${di}" data-ii="${ii}" data-dir="1" aria-label="Descer">${I("down")}</button><button class="ib" data-act="rm" data-di="${di}" data-ii="${ii}" aria-label="Remover">${I("trash")}</button></div>`}).join("")}
+   ${S.add===di?`<div class="row" style="margin-top:8px"><select id="as" style="flex:1;min-width:140px"><option value="">Atividade livre</option>${ITEMS.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><select id="asl">${SL.map((s,i)=>`<option value="${i}">${s}</option>`).join("")}</select></div><div class="row" style="margin-top:6px"><input id="at" placeholder="Descrição (opcional)" style="flex:1"><button class="btn s" data-act="addit" data-di="${di}">${I("check")} Adicionar</button></div>`:`<p style="margin-top:8px"><button class="chip" data-act="addform" data-di="${di}">${I("plus")} Adicionar atividade</button></p>`}
+   ${wet?`<div class="warn">Chuva prevista: este dia tem atrações ao ar livre. Considere museus e lugares cobertos.</div>`:""}
+   ${S.kids?`<div class="kid">${I("kid")}<span>${esc(day.k)}</span></div>`:""}${S.bud?`<div class="kid">${I("wallet")}<span>Almoce executivo ou lanche na Rua Coberta e jante um café colonial.</span></div>`:""}
+   ${url?`<p style="margin-top:10px"><a class="btn o s" target="_blank" rel="noopener" href="${url}">${I("nav")} Rota do dia</a></p>`:""}</div>`}).join("");
   $("t-rot").innerHTML=`<h2>Roteiro das suas férias</h2><div class="card"><div class="row"><label>Chegada <input type="date" id="d1" value="${S.d1}"></label><label>Saída <input type="date" id="d2" value="${S.d2}"></label></div>
-  <div class="row" style="margin-top:10px">${App.chip("👶 Com crianças","tog",{k:"kids"},S.kids)}${App.chip("💰 Economizar","tog",{k:"bud"},S.bud)}${App.chip("🎄 Natal Luz à noite","tog",{k:"nl"},S.nl)}</div>
-  <p style="margin-top:10px"><button class="btn s" data-act="share">${I("share")} Compartilhar roteiro</button></p></div>${body}`;
+  <div class="row" style="margin-top:12px">${App.chip(I("kid")+" Com crianças","tog",{k:"kids"},S.kids)}${App.chip(I("wallet")+" Economizar","tog",{k:"bud"},S.bud)}${App.chip(I("tree")+" Natal Luz à noite","tog",{k:"nl"},S.nl)}</div>
+  <div class="row" style="margin-top:12px"><button class="btn s" data-act="share">${I("share")} Compartilhar</button><button class="btn o s" data-act="regen">${I("refresh")} Refazer tudo</button></div>
+  <div class="note">Toque no período para trocar, use as setas para reordenar e adicione ou remova atividades. Dias editados não mudam sozinhos.</div></div>${body}`;
   App.hydrate($("t-rot"));
-  $("d1").onchange=e=>{App.S.d1=e.target.value;Store.set("d1",App.S.d1);App.renderRoteiro()};$("d2").onchange=e=>{App.S.d2=e.target.value;Store.set("d2",App.S.d2);App.renderRoteiro()};
+  $("d1").onchange=e=>{App.S.d1=e.target.value;Store.set("d1",App.S.d1);App.sync();App.renderRoteiro()};$("d2").onchange=e=>{App.S.d2=e.target.value;Store.set("d2",App.S.d2);App.sync();App.renderRoteiro()};
  }
+ static edit(di,fn){const d=App.days[di];if(!d)return;fn(d);d.items.sort((x,y)=>x.s-y.s);d.edited=true;Store.set("plan",App.days);App.renderRoteiro()}
  static share(){
-  const P=App.plan();if(!P)return;
-  const txt="Roteiro Family Trip Gramado\n\n"+P.map(x=>`Dia ${x.i+1} (${App.fmt(x.d,{day:"numeric",month:"short"})}): ${x.t.n}\n- Manhã: ${x.t.m}\n- Tarde: ${x.t.a}\n- Noite: ${x.night}`).join("\n\n");
+  if(!App.days.length)return;
+  const txt="Roteiro Family Trip Gramado\n\n"+App.days.map((x,i)=>`Dia ${i+1} (${App.fmt(x.d,{day:"numeric",month:"short"})}): ${x.n}\n`+x.items.map(it=>`- ${SL[it.s]}: ${it.t}`).join("\n")).join("\n\n");
   try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}}catch(e){}
   try{navigator.clipboard.writeText(txt);alert("Roteiro copiado!")}catch(e){prompt("Copie o roteiro:",txt)}
  }
+
  static renderExplorar(){
-  const S=App.S,K=[["see","Passeios"],["eat","Comer"],["stay","Hotéis"],["kids","Crianças"]];
-  $("t-exp").innerHTML=`<h2>Explorar</h2><div class="row">${K.map(k=>App.chip(k[1],"kind",{v:k[0]},S.kind===k[0])).join("")}</div>
-  <div class="row" style="margin:8px 0"><input id="q" placeholder="Buscar..." value="${esc(S.q)}" style="flex:1">${["Todos","$","$$","$$$"].map((c,i)=>App.chip(c,"cost",{v:i},S.cost===i)).join("")}${App.chip("☂️ Coberto","cov",{},S.cov)}</div>
-  ${S.kind==="see"?`<div class="card"><h3>🎟️ Dicas de ingressos</h3><div class="b">• Compre online no site oficial: costuma ser mais barato e evita fila.</div><div class="b">• Pergunte por combos e desconto infantil (as regras de idade variam).</div><div class="b">• Dias úteis e horários fora do pico são mais baratos e vazios.</div></div>`:""}
-  ${S.kind==="kids"?`<div class="card"><h3>👶 Dicas para famílias</h3>${KIDTIPS.map(t=>`<div class="b">• ${t}</div>`).join("")}</div>`:""}
-  ${S.kind==="eat"?`<div class="card"><h3>Melhor custo-benefício</h3><div class="b">• Café colonial no lugar do jantar: mais barato e substitui uma refeição.</div><div class="b">• Evite sexta e sábado à noite no centro: filas e preços altos.</div></div>`:""}
-  <div id="exl"></div><div class="note">$ barato · $$ médio · $$$ caro. Valores mudam por temporada. Fotos da Wikipédia/Wikimedia, ilustrativas e podem não corresponder ao local.</div>`;
+  const S=App.S,K=[["see","Passeios"],["mus","Museus"],["eat","Comer"],["stay","Hotéis"],["kids","Crianças"]];
+  $("t-exp").innerHTML=`<h2>Explorar</h2><div class="row sc">${K.map(k=>App.chip(k[1],"kind",{v:k[0]},S.kind===k[0])).join("")}</div>
+  <div class="row sc" style="margin:8px 0"><input id="q" placeholder="Buscar..." value="${esc(S.q)}" style="min-width:140px">${["Todos","$","$$","$$$"].map((c,i)=>App.chip(c,"cost",{v:i},S.cost===i)).join("")}${App.chip(I("home")+" Coberto","cov",{},S.cov)}</div>
+  ${S.kind==="see"||S.kind==="mus"?`<div class="card"><h3>${I("gift")} Dicas de ingressos</h3><div class="b">• Compre online no site oficial: costuma ser mais barato e evita fila.</div><div class="b">• Pergunte por combos e desconto infantil (as regras de idade variam).</div><div class="b">• Dias úteis e horários fora do pico são mais baratos e vazios.</div></div>`:""}
+  ${S.kind==="kids"?`<div class="card"><h3>${I("kid")} Dicas para famílias</h3>${KIDTIPS.map(t=>`<div class="b">• ${t}</div>`).join("")}</div>`:""}
+  ${S.kind==="eat"?`<div class="card"><h3>${I("wallet")} Melhor custo-benefício</h3><div class="b">• Café colonial no lugar do jantar: mais barato e substitui uma refeição.</div><div class="b">• Evite sexta e sábado à noite no centro: filas e preços altos.</div></div>`:""}
+  <div id="exl"></div><div class="note">$ barato · $$ médio · $$$ caro. Valores mudam por temporada: confirme no site oficial. Fotos da Wikipédia/Wikimedia, ilustrativas; sem foto, mostramos uma ilustração.</div>`;
   $("q").oninput=e=>{App.S.q=e.target.value;App.renderList()};App.renderList();
  }
  static renderList(){
@@ -299,17 +349,17 @@ class App{
  }
  static renderNatal(){
   const n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x=new Date(n.getFullYear()+1,11,25);const d=Math.ceil((x-n)/864e5);
-  $("t-nat").innerHTML=`<div class="xm"><div class="lights">${"<span></span>".repeat(22)}</div><div>${I("tree",44)}</div><h2>Natal Luz Gramado</h2><p>Luzes, desfiles e encanto na serra</p><div style="margin-top:12px"><div class="cnt">${d}</div><p>${d===0?"Hoje é Natal!":"dias para o Natal"}</p></div></div>
-  <div class="card"><h3>${I("star")} O que esperar</h3><div class="b">• Decoração e iluminação no centro e nas ruas charmosas.</div><div class="b">• Desfiles, shows e atrações temáticas (a programação muda a cada edição).</div><div class="b">• Papai Noel, parques decorados e gastronomia de inverno: fondue, chocolate quente e café colonial.</div><p style="margin-top:8px"><a class="btn g s" target="_blank" rel="noopener" href="https://www.google.com/search?q=Natal+Luz+Gramado+programa%C3%A7%C3%A3o+oficial">${I("nav")} Ver programação oficial</a></p></div>
-  <h2>4 noites mágicas</h2>${NL.map((t,i)=>`<div class="card"><div class="row"><h3>Noite ${i+1}</h3></div><div class="b">${t}</div></div>`).join("")}
+  $("t-nat").innerHTML=`<div class="xm"><div class="lights">${"<span></span>".repeat(22)}</div>${I("tree",46)}<h2>Natal Luz Gramado</h2><p>Luzes, desfiles e encanto na serra</p><div style="margin-top:14px"><div class="cnt">${d}</div><p>${d===0?"Hoje é Natal!":"dias para o Natal"}</p></div></div>
+  <div class="card"><h3>${I("star")} O que esperar</h3><div class="b">• Decoração e iluminação no centro e nas ruas charmosas.</div><div class="b">• Desfiles, shows e atrações temáticas (a programação muda a cada edição).</div><div class="b">• Papai Noel, parques decorados e gastronomia de inverno: fondue, chocolate quente e café colonial.</div><p style="margin-top:8px"><a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/search?q=Natal+Luz+Gramado+programa%C3%A7%C3%A3o+oficial">${I("nav")} Programação oficial</a></p></div>
+  <h2>4 noites mágicas</h2>${NL.map((t,i)=>`<div class="card"><h3>${I("star")} Noite ${i+1}</h3><div class="b">${t}</div></div>`).join("")}
   <div class="card"><h3>${I("gift")} Dicas de ouro</h3><div class="b">• Reserve hotel, restaurante e ingressos com muita antecedência.</div><div class="b">• Chegue cedo aos shows e desfiles para pegar bons lugares.</div><div class="b">• Deixe o carro no hotel e use apps ou táxi à noite.</div><div class="b">• Agasalhe todos: a noite esfria, mesmo no verão.</div><div class="b">• Em 24 e 25/12 muitos locais fecham mais cedo: confirme antes.</div></div>
-  <div class="card"><h3>👶 Natal Luz com crianças</h3><div class="b">• Vá à Aldeia do Papai Noel no fim da tarde, com menos fila.</div><div class="b">• Leve lanche, água e um brinquedo para a espera.</div><div class="b">• Combine um ponto de encontro caso se percam na multidão.</div></div>`;
+  <div class="card"><h3>${I("kid")} Natal Luz com crianças</h3><div class="b">• Vá à Aldeia do Papai Noel no fim da tarde, com menos fila.</div><div class="b">• Leve lanche, água e um brinquedo para a espera.</div><div class="b">• Combine um ponto de encontro caso se percam na multidão.</div></div>`;
  }
  static renderMais(){
-  const S=App.S,M=[["gastos","Gastos"],["mala","Mala"],["diario","Diário"],["uteis","Úteis"],["fav","Favoritos"]];let c="";
+  const S=App.S,M=[["gastos","Gastos"],["mala","Mala"],["diario","Diário"],["uteis","Úteis"],["fav","Favoritos"],["offline","Offline"]];let c="";
   if(S.more==="gastos"){
    const E=Store.get("exp",[]),lim=Store.get("lim",0),tot=E.reduce((s,e)=>s+e.v,0),by={};E.forEach(e=>by[e.c]=(by[e.c]||0)+e.v);
-   c=`<div class="card"><h3>${I("wallet")} Gastos da viagem</h3><div class="row" style="margin:8px 0"><label>Orçamento R$ <input id="lim" type="number" inputmode="decimal" value="${lim||""}" style="width:110px"></label><button class="btn s" data-act="lim">Salvar</button></div>
+   c=`<div class="card"><h3>${I("wallet")} Gastos da viagem</h3><div class="row" style="margin:8px 0"><label>Orçamento R$ <input id="lim" type="number" inputmode="decimal" value="${lim||""}" style="width:120px"></label><button class="btn s" data-act="lim" style="align-self:flex-end">Salvar</button></div>
    <div class="b"><b>Total: R$ ${tot.toFixed(2)}</b>${lim?` · restam R$ ${(lim-tot).toFixed(2)}`:""}</div>${lim?`<div class="bar"><i style="width:${Math.min(100,tot/lim*100)}%;${tot>lim?"background:var(--ac)":""}"></i></div>`:""}
    ${Object.entries(by).map(([k,v])=>`<div class="note">${k}: R$ ${v.toFixed(2)}</div>`).join("")}</div>
    <div class="card"><div class="row"><input id="ed" placeholder="Descrição" style="flex:1;min-width:120px"><input id="ev" type="number" inputmode="decimal" placeholder="R$" style="width:90px"><select id="ec">${CATS.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn s" data-act="addexp">${I("plus")}</button></div>
@@ -319,27 +369,43 @@ class App{
    c=`<div class="card"><h3>${I("suit")} Checklist da mala</h3>${B.map((b,i)=>`<div class="chk${b.k?" on":""}" data-act="tbag" data-i="${i}">${I(b.k?"check":"box",22)}<span>${esc(b.t)}</span></div>`).join("")}<div class="row" style="margin-top:8px"><input id="nb" placeholder="Novo item" style="flex:1"><button class="btn s" data-act="addbag">${I("plus")}</button></div></div>`}
   else if(S.more==="diario"){
    const D=Store.get("dia",[]);
-   c=`<div class="card"><h3>${I("book")} Diário da viagem</h3><textarea id="dt" placeholder="Como foi o dia?"></textarea><div class="row" style="margin-top:8px"><label class="chip">${I("cam")} Foto<input id="df" type="file" accept="image/*" hidden></label><button class="btn s" data-act="adddia">${I("plus")} Salvar</button><span class="note" id="dn"></span></div></div>
-   ${D.map((e,i)=>`<div class="card diary"><div class="row"><b>${e.d}</b><button class="chip" data-act="deldia" data-i="${i}">${I("trash")}</button></div><div class="b">${esc(e.t)}</div>${e.p?`<img src="${e.p}" alt="">`:""}</div>`).join("")}`}
+   c=`<div class="card"><h3>${I("book")} Diário da viagem</h3><textarea id="dt" placeholder="Como foi o dia?"></textarea><div class="row" style="margin-top:8px"><label class="chip" style="flex-direction:row">${I("cam")} Foto<input id="df" type="file" accept="image/*" hidden></label><button class="btn s" data-act="adddia">${I("plus")} Salvar</button><span class="note" id="dn"></span></div></div>
+   ${D.map((e,i)=>`<div class="card diary"><div class="row"><b style="flex:1">${e.d}</b><button class="chip" data-act="deldia" data-i="${i}">${I("trash")}</button></div><div class="b">${esc(e.t)}</div>${e.p?`<img src="${e.p}" alt="">`:""}</div>`).join("")}`}
   else if(S.more==="uteis"){
    c=`<div class="card"><h3>${I("phone")} Telefones úteis</h3>${[["Polícia Militar","190"],["SAMU","192"],["Bombeiros","193"],["Defesa Civil","199"]].map(t=>`<div class="ex"><span>${t[0]}</span><a class="btn s" href="tel:${t[1]}">${I("phone")} ${t[1]}</a></div>`).join("")}</div>
    <div class="card"><h3>${I("warn")} Dicas de segurança</h3><div class="b">• Estradas da serra têm neblina: dirija devagar.</div><div class="b">• Guarde documentos e valores no hotel.</div><div class="b">• Confira o tempo antes de passeios ao ar livre.</div></div>
-   <div class="card"><h3>Links</h3><p><a class="btn g s" target="_blank" rel="noopener" href="https://www.google.com/search?q=turismo+Gramado+informa%C3%A7%C3%B5es+oficiais">${I("nav")} Turismo oficial</a></p></div>`}
+   <div class="card"><h3>${I("nav")} Links</h3><p><a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/search?q=turismo+Gramado+informa%C3%A7%C3%B5es+oficiais">Turismo oficial</a></p></div>`}
+  else if(S.more==="offline"){
+   c=`<div class="card"><h3>${I("wifioff")} Modo offline</h3><div class="b">Roteiro, gastos, mala, diário e favoritos já ficam salvos no aparelho. Para ver as fotos e a previsão sem internet, baixe agora com Wi-Fi.</div>
+   <div class="b">Fotos guardadas: <b id="pc">...</b></div><div class="bar"><i id="pb" style="width:0"></i></div><p><button class="btn" data-act="dl">${I("download")} Baixar fotos e previsão</button></p><div class="note" id="dlt"></div></div>`;
+   Photos.count().then(n=>{const e=$("pc");if(e)e.textContent=n})}
   else{const F=ITEMS.filter(p=>App.fav.includes(p.id));c=F.length?F.map(App.card).join(""):`<div class="card">Toque no ${I("heart")} de um lugar para salvar aqui.</div>`}
-  $("t-more").innerHTML=`<h2>Mais</h2><div class="row">${M.map(m=>App.chip(m[1],"more",{v:m[0]},S.more===m[0])).join("")}</div>${c}`;App.hydrate($("t-more"));
+  $("t-more").innerHTML=`<h2>Mais</h2><div class="row sc">${M.map(m=>App.chip(m[1],"more",{v:m[0]},S.more===m[0])).join("")}</div>${c}`;App.hydrate($("t-more"));
+ }
+ static async download(){
+  const t=$("dlt");t.textContent="Baixando...";await Weather.load();
+  await Photos.preload((n,tot)=>{const b=$("pb");if(b)b.style.width=(n/tot*100)+"%";t.textContent=`Fotos ${n}/${tot}`});
+  const n=await Photos.count(),e=$("pc");if(e)e.textContent=n;t.textContent=navigator.onLine?"Pronto! Já funciona sem internet.":"Sem internet: conecte e tente de novo."
  }
  static resize(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,520/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(file)}
+ static net(){const o=$("off");o.hidden=navigator.onLine;o.innerHTML=I("wifioff",15)+" Offline"}
 
  static go(t){
   App.S.tab=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   ({home:App.renderHome,rot:App.renderRoteiro,exp:App.renderExplorar,nat:App.renderNatal,map:()=>MapView.render(),more:App.renderMais})[t]();scrollTo(0,0);
  }
- static act(a,d,el){
+ static act(a,d){
   const S=App.S;
   if(a==="fav"){const i=App.fav.indexOf(d.id);i<0?App.fav.push(d.id):App.fav.splice(i,1);Store.set("fav",App.fav);document.querySelectorAll(`.fav[data-id="${d.id}"]`).forEach(b=>b.classList.toggle("on",i<0));if(S.tab==="more"&&S.more==="fav")App.renderMais();return}
-  if(a==="quick"){if(d.t==="kids"){S.kind="kids";return App.go("exp")}if(d.t.startsWith("m:")){S.more=d.t.slice(2);return App.go("more")}return App.go(d.t)}
-  if(a==="tog"){S[d.k]=!S[d.k];return App.renderRoteiro()}
+  if(a==="quick"){if(d.t==="kids"||d.t==="mus"){S.kind=d.t;return App.go("exp")}if(d.t.startsWith("m:")){S.more=d.t.slice(2);return App.go("more")}return App.go(d.t)}
+  if(a==="tog"){S[d.k]=!S[d.k];if(d.k==="nl")App.sync();return App.renderRoteiro()}
   if(a==="share")return App.share();
+  if(a==="regen"){if(confirm("Refazer o roteiro e apagar suas edições?")){App.days.forEach(x=>x.edited=false);App.sync();App.renderRoteiro()}return}
+  if(a==="slot")return App.edit(+d.di,x=>{const it=x.items[+d.ii];it.s=(it.s+1)%3});
+  if(a==="mv")return App.edit(+d.di,x=>{const i=+d.ii,dir=+d.dir,it=x.items[i],o=x.items[i+dir];if(!o)return;if(o.s===it.s){x.items[i]=o;x.items[i+dir]=it}else it.s+=dir});
+  if(a==="rm")return App.edit(+d.di,x=>x.items.splice(+d.ii,1));
+  if(a==="addform"){S.add=+d.di;return App.renderRoteiro()}
+  if(a==="addit"){const id=$("as").value,txt=$("at").value.trim(),pl=ITEMS.find(p=>p.id===id);if(!pl&&!txt)return;S.add=-1;return App.edit(+d.di,x=>x.items.push({s:+$("asl").value,t:txt||pl.name,p:id||null}))}
   if(a==="kind"){S.kind=d.v;return App.renderExplorar()}
   if(a==="cost"){S.cost=+d.v;return App.renderExplorar()}
   if(a==="cov"){S.cov=!S.cov;return App.renderExplorar()}
@@ -347,6 +413,7 @@ class App{
   if(a==="real"){MapView.real=d.v==="1";return MapView.render()}
   if(a==="loc")return MapView.locate();
   if(a==="more"){S.more=d.v;return App.renderMais()}
+  if(a==="dl")return App.download();
   if(a==="lim"){Store.set("lim",parseFloat($("lim").value)||0);return App.renderMais()}
   if(a==="addexp"){const v=parseFloat($("ev").value);if(!v)return;const E=Store.get("exp",[]);E.push({d:$("ed").value||"Gasto",v,c:$("ec").value});Store.set("exp",E);return App.renderMais()}
   if(a==="delexp"){const E=Store.get("exp",[]);E.splice(+d.i,1);Store.set("exp",E);return App.renderMais()}
@@ -366,10 +433,11 @@ class App{
   const T=[["home","home","Início"],["rot","cal","Roteiro"],["exp","compass","Explorar"],["nat","tree","Natal"],["map","map","Mapa"],["more","dots","Mais"]];
   $("nav").innerHTML=T.map(t=>`<button data-t="${t[0]}">${I(t[1])}${t[2]}</button>`).join("");
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)App.go(b.dataset.t)};
-  document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t)App.act(t.dataset.act,t.dataset,t)});
-  App.S.d1=Store.get("d1",App.iso(0));App.S.d2=Store.get("d2",App.iso(3));
-  if(App.S.d1<App.iso(0)){App.S.d1=App.iso(0);App.S.d2=App.iso(3)}
-  App.go("home");Weather.load();
+  document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t)App.act(t.dataset.act,t.dataset)});
+  addEventListener("online",App.net);addEventListener("offline",App.net);App.net();
+  const S=App.S;S.d1=Store.get("d1",App.iso(0));S.d2=Store.get("d2",App.iso(3));
+  if(S.d1<App.iso(0)){S.d1=App.iso(0);S.d2=App.iso(3)}
+  App.sync();App.go("home");Weather.load();
   if("serviceWorker" in navigator&&!window.Capacitor&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
  }
 }

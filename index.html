@@ -10,14 +10,15 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f7f4ee;--card:#fff;--tx:#17241d;--mu:#6b776f;--gr:#1f4d3a;--ac:#8c2f2a;--gold:#b8893a;--bd:#e8e1d2;--chip:#f1ecdf;--sh:0 8px 28px #17241d14;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1612;--card:#16231d;--tx:#eef2ee;--mu:#9bada2;--gr:#5aa883;--ac:#e0786d;--gold:#d9b36a;--bd:#26362d;--chip:#1f2f27;--sh:none;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1612;--card:#16231d;--tx:#eef2ee;--mu:#9bada2;--gr:#5aa883;--ac:#e0786d;--gold:#d9b36a;--bd:#26362d;--chip:#1f2f27;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1612;--card:#16231d;--tx:#eef2ee;--mu:#9bada2;--gr:#5aa883;--ac:#e0786d;--gold:#d9b36a;--bd:#26362d;--chip:#1f2f27;--sh:none;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px}
 header{background:linear-gradient(135deg,#1f5a43,#0c2a1f);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:15;border-bottom:2px solid var(--gold)}
 header img{width:40px;height:40px;border-radius:11px}header h1{margin:0;font-size:19px;line-height:1.1}header small{color:#cfe3d8;letter-spacing:.4px}
-header .pill{margin-left:auto}
+header .pill{margin-left:8px}.tg{margin-left:8px;background:#ffffff1f;border:1px solid #ffffff2a;color:#fff;border-radius:50%;width:38px;height:38px;font-size:19px;display:grid;place-items:center;cursor:pointer}
 h2{font-size:21px;margin:22px 0 10px}h3{margin:0;font-size:17px}p{margin:0}
 main{max-width:720px;margin:auto;padding:0 14px}
 .tab{display:none}.tab.on{display:block;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
@@ -76,16 +77,28 @@ svg.map,iframe{width:100%;background:var(--card);border:1px solid var(--bd);bord
 #splash button{background:var(--gold);color:#2a1d00;border:0;border-radius:99px;padding:12px 32px;font-size:16px;font-weight:700;animation:up .9s .7s ease both;cursor:pointer;letter-spacing:.5px}
 .sn{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes pop{from{transform:scale(.5);opacity:0}}@keyframes up{from{transform:translateY(16px);opacity:0}}@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.ph.ld::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
+body.noel header{background:linear-gradient(135deg,#1f5a43 0%,#0c2a1f 62%,#5a1510 100%)}
+body.noel header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;pointer-events:none;animation:tw 1.8s infinite;background:radial-gradient(circle at 10px 0,#ff8a80 3.2px,#0000 4.2px) 0 0/60px 9px,radial-gradient(circle at 30px 0,#ffd36b 3.2px,#0000 4.2px) 0 0/60px 9px,radial-gradient(circle at 50px 0,#7dffb0 3.2px,#0000 4.2px) 0 0/60px 9px}
+body.noel .hero{background:linear-gradient(180deg,#143d2d 0%,#2a1a1a 100%)}
+.sheet{position:fixed;inset:0;z-index:60;background:#0008;display:flex;align-items:flex-end;justify-content:center}.sh-in{background:var(--card);width:100%;max-width:720px;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s ease}.sh-in h3{margin-bottom:6px}
+.nw{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd)}.nw:last-child{border:0}.nw>.ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--chip);color:var(--gr);display:grid;place-items:center;font-size:22px}.nw .row{margin-top:6px}
+.evt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.empty{text-align:center;padding:28px 16px;color:var(--mu)}.empty span{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 10px;border-radius:50%;background:var(--chip);color:var(--gold)}.empty h3{color:var(--tx);margin-bottom:4px}
+:root[data-theme="dark"] .fl{color:#fff;opacity:.35}:root[data-theme="light"] .fl{color:#8aa7c4;opacity:.45}
+.fl{position:fixed;top:-24px;z-index:5;pointer-events:none;color:#8aa7c4;opacity:.45;animation:fall linear infinite}
+@media (prefers-color-scheme:dark){.fl{color:#fff;opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fl{display:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite"></defs></svg>
 <div id="splash"><img src="icon.svg" alt=""><h1>Family Trip<br>Gramado</h1><p>Sua viagem em família pela Serra Gaúcha</p><button id="go">Começar</button></div>
-<header><img src="icon.svg" alt=""><div><h1>Family Trip Gramado</h1><small>Gramado · Canela · Nova Petrópolis</small></div><span class="pill" id="off" hidden></span></header>
+<header><img src="icon.svg" alt=""><div><h1>Family Trip Gramado</h1><small>Gramado · Canela · Nova Petrópolis</small></div><button class="tg" id="lg" data-act="lang" aria-label="Idioma" style="margin-left:auto;font-size:13px;font-weight:700"></button><button class="tg" id="tg" data-act="theme" aria-label="Alternar tema"></button><span class="pill" id="off" hidden></span></header>
 <main>
 <section class="tab" id="t-home"></section><section class="tab" id="t-rot"></section><section class="tab" id="t-exp"></section>
-<section class="tab" id="t-nat"></section><section class="tab" id="t-map"></section><section class="tab" id="t-more"></section>
+<section class="tab" id="t-nat"></section><section class="tab" id="t-voo"></section><section class="tab" id="t-map"></section><section class="tab" id="t-more"></section>
 </main>
 <nav id="nav"></nav>
 
@@ -116,6 +129,7 @@ class Icons{
  shirt:"M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z",castle:"M4 21V8l2-1v3h2V7l2-1v4h4V6l2 1v3h2V7l2 1v13z M10 21v-5h4v5",
  up:"M12 19V5 M6 11l6-6 6 6",down:"M12 5v14 M6 13l6 6 6-6",edit:"M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4",wifioff:"M2 8.5a15 15 0 0120 0 M5 12.5a10 10 0 0114 0 M8.5 16a5 5 0 017 0 M12 19.5h.01 M3 3l18 18",
  download:"M12 3v12 M7 11l5 5 5-5 M4 20h16",refresh:"M20 11a8 8 0 00-14-4L4 9 M4 4v5h5 M4 13a8 8 0 0014 4l2-2 M20 20v-5h-5",
+ plane:"M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z",wine:"M8 3h8l-.5 7a3.5 3.5 0 01-7 0z M12 13.5V21 M8.5 21h7 M8.2 7.5h7.6",moon:"M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z",
  "w-ce":"M12 8a4 4 0 100 8 4 4 0 000-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5",
  "w-nu":"M7 18a4 4 0 01-.5-8A6 6 0 0118 11a3.5 3.5 0 01-1 7z","w-pc":"M12 3v1.5 M4.5 6l1 1 M2.5 12H4 M19.5 6l-1 1 M8.5 12a3.5 3.5 0 015.5-2.7 M8 21a3.5 3.5 0 01-.4-7 5 5 0 019.6 1.4A3 3 0 0116.5 21z",
  "w-ch":"M7 15a4 4 0 01-.5-8A6 6 0 0118 8a3.5 3.5 0 01-1 7z M8 18v3 M12 18v3.5 M16 18v3","w-lo":"M7 15a4 4 0 01-.5-8A6 6 0 0118 8a3.5 3.5 0 01-1 7z M9 18v1.5 M13 18v1.5 M17 18v1.5",
@@ -134,7 +148,7 @@ class Store{
 class Photos{
  static cache=Store.get("ph",{});
  static io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Photos.io.unobserve(e.target);Photos.load(e.target)}}),{rootMargin:"250px"});
- static hydrate(root){root.querySelectorAll(".ph[data-q]").forEach(el=>Photos.io.observe(el))}
+ static hydrate(root){root.querySelectorAll(".ph[data-q]").forEach(el=>{if(el.dataset.q&&!el.classList.contains("on"))el.classList.add("ld");Photos.io.observe(el)})}
  static async url(q){
   let u=Photos.cache[q];
   if(u===undefined){
@@ -150,8 +164,9 @@ class Photos{
    return URL.createObjectURL(await r.blob())}catch(e){return u}
  }
  static async load(el){
-  const q=el.dataset.q;if(!q)return;const u=await Photos.url(q);if(!u)return;const b=await Photos.blob(u);
-  const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${b}")`;el.classList.add("on")};im.src=b;
+  const q=el.dataset.q,done=()=>el.classList.remove("ld");if(!q)return done();
+  const u=await Photos.url(q);if(!u)return done();const b=await Photos.blob(u);
+  const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${b}")`;el.classList.add("on");done()};im.onerror=done;im.src=b;
  }
  static async preload(cb){const qs=[...new Set(ITEMS.map(p=>p.q).filter(Boolean))];let n=0;for(const q of qs){const u=await Photos.url(q);if(u)await Photos.blob(u);cb(++n,qs.length)}}
  static async count(){try{return (await (await caches.open("ft-photos")).keys()).length}catch(e){return 0}}
@@ -159,7 +174,7 @@ class Photos{
 
 /* ===== Dados ===== */
 const KIND={see:{n:"Passeios",g:["#2f6b4f","#173f2e"]},mus:{n:"Museus",g:["#6a4c93","#33214f"]},eat:{n:"Comer",g:["#b5382f","#6e1713"]},stay:{n:"Hotéis",g:["#3b5a8c","#1d2f4d"]}};
-const TYPE={nature:["mount","Natureza"],park:["ferris","Parque"],culture:["church","Cultura"],shop:["bag","Compras"],food:["fork","Restaurante"],cafe:["cup","Café"],hotel:["bed","Hospedagem"],wax:["user","Museu de cera"],space:["rocket","Espaço"],auto:["car","Automóveis"],train:["train","Vapor"],moto:["moto","Motos"],view:["eye","Mirante"],cable:["cable","Bondinho"],leaf:["leaf","Olival"],music:["music","Música"],fashion:["shirt","Moda"],castle:["castle","Castelo"]};
+const TYPE={nature:["mount","Natureza"],park:["ferris","Parque"],culture:["church","Cultura"],shop:["bag","Compras"],food:["fork","Restaurante"],cafe:["cup","Café"],hotel:["bed","Hospedagem"],wax:["user","Museu de cera"],space:["rocket","Espaço"],auto:["car","Automóveis"],train:["train","Vapor"],moto:["moto","Motos"],view:["eye","Mirante"],cable:["cable","Bondinho"],leaf:["leaf","Olival"],music:["music","Música"],fashion:["shirt","Moda"],castle:["castle","Castelo"],wine:["wine","Vinícola"],village:["home","Aldeia"]};
 /* kind,tipo,nome,cidade,custo,crianças,coberto,lat,lng,descrição,busca-foto */
 const RAW=[
 ["see","nature","Lago Negro","Gramado",0,1,0,-29.3813,-50.8767,"Pedalinho em meio à floresta de acácias. Caminhar é gratuito.","Lago Negro Gramado"],
@@ -186,6 +201,13 @@ const RAW=[
 ["see","cable","Bondinhos Aéreos","Gramado",3,1,0,-29.3600,-50.8590,"Passeio de bondinho com vista para a serra.","Bondinhos Aéreos Gramado"],
 ["see","leaf","Olivas de Gramado","Gramado",1,0,0,-29.3500,-50.8740,"Olival com azeites e paisagem. Confirme a visitação.","Olivas de Gramado"],
 ["see","castle","Castelinho Caracol","Canela",1,1,1,-29.3290,-50.8570,"Casarão em estilo alemão com café colonial. Confirme horários.","Castelinho Caracol"],
+["see","leaf","Praça das Flores e Labirinto Verde","Nova Petrópolis",0,1,0,-29.3745,-51.1125,"Praça central com o famoso Labirinto Verde de ciprestes. Visita gratuita.","Labirinto Verde Nova Petrópolis"],
+["see","village","Parque Aldeia do Imigrante","Nova Petrópolis",1,1,0,-29.3680,-51.1050,"Museu a céu aberto com casas em enxaimel, trilhas e cultura alemã.","Parque Aldeia do Imigrante"],
+["see","view","Ninho das Águias","Nova Petrópolis",1,1,0,-29.3300,-51.1000,"Mirante com vista do vale do Rio Caí, ótimo para o pôr do sol. Tem rampa de voo livre. Fica a cerca de 20 min do centro.","Ninho das Águias Nova Petrópolis"],
+["see","wine","Vinícola Jolimont","Canela",2,0,0,-29.3400,-50.8250,"Vinícola com mirante para os vinhedos, no caminho do Alpen Park. Confirme visitas e degustações.","Vinícola Jolimont"],
+["see","wine","Vinícola Ravanello","Gramado",2,0,0,-29.3600,-50.9100,"Degustação de sucos e vinhos, a cerca de 5 km do centro de Gramado.","Vinícola Ravanello"],
+["see","wine","Vale dos Vinhedos","Bento Gonçalves",2,0,0,-29.1800,-51.5400,"Região de vinícolas a cerca de 2 h de carro de Gramado. Bate-volta de dia inteiro, com degustações.","Vale dos Vinhedos"],
+["see","nature","Cânion Itaimbezinho","Cambará do Sul",1,1,0,-29.1700,-50.0900,"Cânion impressionante a cerca de 2 h de Gramado. Passeio de dia inteiro; confirme a abertura do parque.","Cânion Itaimbezinho"],
 ["see","culture","Vila Germânica","Nova Petrópolis",1,1,0,-29.3745,-51.1139,"Parque com cultura alemã e Aldeia do Imigrante.","Parque Aldeia do Imigrante Nova Petrópolis"],
 ["see","shop","Fábricas de chocolate","Gramado",1,1,1,-29.3770,-50.8730,"Degustação e compras (várias fábricas no centro).","Chocolate de Gramado"],
 ["eat","cafe","Café Colonial Bela Vista","Gramado",2,1,1,0,0,"Mesa farta de frios, bolos e quentes. Substitui uma refeição.","Café colonial"],
@@ -209,11 +231,14 @@ const TH=[
 {n:"Centro de Gramado",s:["Lago Negro","Mini Mundo","Rua Coberta"],m:"Lago Negro e pedalinho",a:"Mini Mundo e Aldeia do Papai Noel",ni:"Passeio no centro e fondue na Belle du Jour",k:"Mini Mundo e Papai Noel fazem sucesso.",c:"$$"},
 {n:"Canela",s:["Catedral de Pedra","Parque do Caracol","Alpen Park"],m:"Catedral de Pedra e centro de Canela",a:"Parque do Caracol (cascata e trilhas)",ni:"Jantar leve em Canela",k:"Alpen Park tem restrição de altura.",c:"$$"},
 {n:"Aventura e natureza",s:["Parque Knorr","Alpen Park","Aldeia do Papai Noel"],m:"Parque Knorr com calma",a:"Alpen Park (tirolesa, toboágua)",ni:"Café colonial no Bela Vista",k:"Parque Knorr é o mais tranquilo para pequenos.",c:"$$$"},
-{n:"Nova Petrópolis",s:["Vila Germânica"],m:"Estrada até Nova Petrópolis",a:"Vila Germânica e Aldeia do Imigrante",ni:"Sopa de capeletti em cantina local",k:"Espaço aberto para brincar.",c:"$"},
+{n:"Nova Petrópolis",s:["Praça das Flores e Labirinto Verde","Parque Aldeia do Imigrante","Ninho das Águias"],m:"Praça das Flores e Labirinto Verde",a:"Parque Aldeia do Imigrante",ni:"Pôr do sol no Ninho das Águias e sopa de capeletti",k:"O Labirinto Verde diverte as crianças.",c:"$"},
 {n:"Chocolate e café",s:["Rua Torta","Fábricas de chocolate","Rua Coberta"],m:"Fábricas de chocolate e degustação",a:"Café colonial farto e Rua Torta",ni:"Compras na Rua Coberta",k:"Criança adora ver o chocolate sendo feito.",c:"$$"},
 {n:"Museus e curiosidades",s:["Museu de Cera Dreamland","Museu do Automóvel","Space Adventure (Museu da NASA)"],m:"Museu do Automóvel",a:"Space Adventure (museu da NASA)",ni:"Jantar tranquilo no centro",k:"Space Adventure e Automóvel têm atividades interativas.",c:"$$$"},
 {n:"Estrada dos museus",s:["Harley Motor Show","Mundo a Vapor","Museu dos Beatles"],m:"Harley Motor Show",a:"Mundo a Vapor e Museu dos Beatles",ni:"Fondue ou café colonial",k:"Mundo a Vapor costuma agradar aos pequenos.",c:"$$"},
 {n:"Mirantes e voo",s:["Skyglass Canela","Bondinhos Aéreos","Olivas de Gramado"],m:"Skyglass Canela",a:"Bondinhos Aéreos e Olivas de Gramado",ni:"Jantar com vista no centro",k:"Confira altura mínima e restrições de idade.",c:"$$$"},
+{n:"Vinícolas perto de Gramado",s:["Vinícola Ravanello","Vinícola Jolimont"],m:"Vinícola Ravanello",a:"Vinícola Jolimont, a caminho do Alpen Park",ni:"Jantar com vinho no centro",k:"Peça suco de uva para as crianças.",c:"$$"},
+{n:"Bate-volta: Vale dos Vinhedos",s:["Vale dos Vinhedos"],m:"Viagem até o Vale dos Vinhedos (cerca de 2 h)",a:"Vinícolas e almoço colonial",ni:"Descanso no hotel",k:"Com crianças, confirme se há atividades para elas.",c:"$$$"},
+{n:"Bate-volta: Cambará do Sul",s:["Cânion Itaimbezinho"],m:"Viagem até Cambará do Sul (cerca de 2 h)",a:"Cânion Itaimbezinho",ni:"Descanso no hotel",k:"Escolha as trilhas mais curtas com crianças.",c:"$$"},
 {n:"Bichos e lagos",s:["Gramadozoo","Lago Joaquina Rita Bier","Igreja Matriz São Pedro"],m:"Gramadozoo",a:"Lago Joaquina Rita Bier e Igreja Matriz",ni:"Lanche e chocolate quente no centro",k:"Zoológico encanta os pequenos.",c:"$$"}];
 const TI=[
 {n:"Chuva: neve e museus",s:["Snowland","Museu de Cera Dreamland","Rua Coberta"],m:"Snowland (neve coberta)",a:"Museu de Cera Dreamland",ni:"Jantar tranquilo e chocolate quente",k:"Snowland é o plano B perfeito para as crianças.",c:"$$$"},
@@ -222,6 +247,16 @@ const TI=[
 {n:"Chuva: Canela",s:["Catedral de Pedra","Rua Coberta"],m:"Catedral de Pedra e cafés de Canela",a:"Lojas e galerias cobertas",ni:"Jantar e vinho em Gramado",k:"Leve capas para trechos curtos a pé.",c:"$$"}];
 const NL=["Centro iluminado, Rua Coberta e chocolate quente.","Aldeia do Papai Noel e jantar de fondue.","Canela iluminada e Catedral de Pedra.","Café colonial e passeio pelas decorações da Rua Torta."];
 const BAG=["Casaco e gorro","Capa de chuva","Calçado confortável","Documentos e RG das crianças","Carregador e power bank","Remédios de uso pessoal","Protetor solar","Lanches para o carro","Brinquedo ou livro para as crianças","Dinheiro e cartões"];
+const FACTS=["Gramado e Canela ficam a cerca de 8 km uma da outra.","O Labirinto Verde de Nova Petrópolis fica na Praça das Flores e a visita é gratuita.","O Parque Aldeia do Imigrante, em Nova Petrópolis, ocupa cerca de 10 hectares e tem casas em enxaimel.","O Ninho das Águias é um mirante com rampa de voo livre e ótimo pôr do sol.","O Space Adventure reúne artefatos originais da NASA ligados às missões Mercury, Gemini e Apollo.","O Space Adventure fica no bairro Vila Suíça, em Canela.","Entre Gramado e Canela, na RS-235, ficam vários museus temáticos.","O Vale dos Vinhedos fica a cerca de 2 horas de carro de Gramado.","A Rua Coberta de Gramado é uma galeria coberta, perfeita para dias de chuva.","A serra costuma ter noites frescas, mesmo no verão: leve sempre um casaco.","Existem vinícolas pertinho de Gramado e Canela, sem precisar ir até Bento Gonçalves.","No Natal Luz, a programação muda a cada edição: confira sempre o site oficial."];
+const AP={POA:{n:"Aeroporto Salgado Filho (POA)",q:"Aeroporto Salgado Filho, Porto Alegre, RS",t:"2 h",d:120},CXJ:{n:"Aeroporto Hugo Cantergiani (CXJ)",q:"Aeroporto Hugo Cantergiani, Caxias do Sul, RS",t:"1h15",d:75}};
+const EVT=[
+{n:"Natal Luz",c:"Gramado",m:[10,11,12,1],w:"Outubro a janeiro",d:"Decoração, desfiles e atrações natalinas pela cidade. Canela também tem o seu Sonho de Natal.",r:""},
+{n:"Gramado in Concert",c:"Gramado",m:[2],w:"Em geral em fevereiro",d:"Festival de música com concertos pela cidade. A data já mudou em outros anos.",r:""},
+{n:"Páscoa em Gramado (ChocoPáscoa)",c:"Gramado",m:[3,4],w:"De meados de março a abril",d:"Ruas decoradas, Parada de Páscoa e Vila de Páscoa. Boa parte da programação é gratuita.",r:"Em 2026: 12 de março a 12 de abril"},
+{n:"Festa da Colônia",c:"Gramado",m:[4,5],w:"Do fim de abril a maio",d:"Celebra as tradições alemã, italiana e portuguesa, com música, danças e gastronomia colonial.",r:"Em 2026: 30 de abril a 17 de maio"},
+{n:"Temporada de Inverno",c:"Gramado e Canela",m:[6,7],w:"Junho e julho",d:"Época de frio, com festival de inverno e programação especial nas duas cidades.",r:""},
+{n:"Festival de Cinema de Gramado",c:"Gramado",m:[8],w:"Agosto",d:"Um dos principais festivais de cinema do país, com exibições, debates e a premiação Kikito.",r:"Em 2026: 12 a 22 de agosto"},
+{n:"Festival de Cultura e Gastronomia",c:"Gramado",m:[9],w:"Setembro",d:"Reúne nomes da culinária e a produção de vinhos e espumantes do Rio Grande do Sul.",r:""}];
 const CATS=["Hospedagem","Comida","Passeios","Transporte","Compras","Outros"];
 
 /* ===== Clima ===== */
@@ -244,6 +279,7 @@ class Weather{
 /* ===== Mapa ===== */
 class MapView{
  static ci=0;static real=false;static me=null;
+ static inBox(q){return q.lat<-29.28&&q.lat>-29.42&&q.lng>-51.16&&q.lng<-50.78}
  static X(l){return (l+51.16)/0.38*340+10}static Y(l){return (-29.28-l)/0.14*270+15}
  static dist(a,b,c,d){const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))}
  static locate(){const n=$("locn");try{if(!navigator.geolocation){n.textContent="Localização indisponível.";return}
@@ -252,14 +288,14 @@ class MapView{
   const p=SEE[MapView.ci],me=MapView.me;let box;
   if(MapView.real)box=`<iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${p.lng-.04},${p.lat-.025},${p.lng+.04},${p.lat+.025}&layer=mapnik&marker=${p.lat},${p.lng}"></iframe>`;
   else{let s='<text x="10" y="292" font-size="9" fill="currentColor" opacity=".6">Mapa esquemático (posições aproximadas)</text>';
-   s+=SEE.map((q,i)=>`<g data-act="sel" data-i="${i}" style="cursor:pointer"><circle cx="${MapView.X(q.lng)}" cy="${MapView.Y(q.lat)}" r="${MapView.ci===i?9:6.5}" fill="${MapView.ci===i?"#8c2f2a":"#2f7d5b"}" stroke="#fff" stroke-width="1"/>${MapView.ci===i?`<text x="${MapView.X(q.lng)}" y="${MapView.Y(q.lat)+3.5}" font-size="9" fill="#fff" text-anchor="middle">${i+1}</text>`:""}</g>`).join("");
+   s+=SEE.map((q,i)=>!MapView.inBox(q)?"":`<g data-act="sel" data-i="${i}" style="cursor:pointer"><circle cx="${MapView.X(q.lng)}" cy="${MapView.Y(q.lat)}" r="${MapView.ci===i?9:6.5}" fill="${MapView.ci===i?"#8c2f2a":"#2f7d5b"}" stroke="#fff" stroke-width="1"/>${MapView.ci===i?`<text x="${MapView.X(q.lng)}" y="${MapView.Y(q.lat)+3.5}" font-size="9" fill="#fff" text-anchor="middle">${i+1}</text>`:""}</g>`).join("");
    if(me&&me.lat<-29.28&&me.lat>-29.42&&me.lng>-51.16&&me.lng<-50.78)s+=`<circle cx="${MapView.X(me.lng)}" cy="${MapView.Y(me.lat)}" r="6" fill="#2b7bff" stroke="#fff" stroke-width="2"/>`;
    box=`<svg class="map" viewBox="0 0 360 300">${s}</svg>`}
   const d=me?" · a "+MapView.dist(me.lat,me.lng,p.lat,p.lng).toFixed(1)+" km de você":"";
   $("t-map").innerHTML=`<h2>Mapa e deslocamento</h2><div class="row"><button class="btn" data-act="loc">${I("pin")} Minha localização</button><span class="note" id="locn">${me?"Seguindo você.":""}</span></div>
   <div class="row" style="margin:10px 0">${App.chip("Esquema","real",{v:0},!MapView.real)}${App.chip("Mapa real","real",{v:1},MapView.real)}</div>${box}
   <div class="row sc" style="margin-top:8px">${SEE.map((q,i)=>App.chip(esc(q.name),"sel",{i},i===MapView.ci)).join("")}</div>
-  <div class="card"><h3>${I("pin")} ${esc(p.name)}</h3><div class="b">${p.city}${d}</div><p style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="${App.route(p)}">${I("nav")} Abrir rota ao vivo</a></p></div>
+  <div class="card"><h3>${I("pin")} ${esc(p.name)}</h3><div class="b">${p.city}${d}</div>${!MapView.real&&!MapView.inBox(p)?'<div class="note">Fora da área do esquema: use o Mapa real ou abra a rota.</div>':""}<p style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="${App.route(p)}">${I("nav")} Abrir rota ao vivo</a> <button class="btn o" data-act="ridex" data-d="${esc(p.name.replace(/ \(.*\)/,"")+", "+p.city+", RS")}" data-l="${esc(p.name)}">${I("car")} Pedir carro</button></p></div>
   <div class="card"><h3>${I("car")} Como se locomover</h3><div class="b">• Gramado a Canela: cerca de 8 km, 15 a 25 min de carro.</div><div class="b">• Muitos museus ficam na estrada entre as duas cidades (RS-235).</div><div class="b">• Apps de transporte e táxi funcionam na região.</div><div class="b">• Centro e Rua Coberta: ótimo a pé.</div></div>`;
  }
 }
@@ -267,7 +303,7 @@ class MapView{
 /* ===== Aplicativo ===== */
 const SL=["Manhã","Tarde","Noite"];
 class App{
- static S={tab:"home",kids:false,bud:false,nl:false,kind:"see",cost:0,cov:false,q:"",more:"gastos",d1:"",d2:"",add:-1};
+ static S={tab:"home",kids:false,bud:false,nl:false,kind:"see",cost:0,cov:false,near:false,nk:false,nb:false,fdir:"in",q:"",more:"gastos",d1:"",d2:"",add:-1};
  static fav=Store.get("fav",[]);static days=Store.get("plan",[]);
  static fmt(d,o){return new Date(d+"T12:00:00Z").toLocaleDateString("pt-BR",Object.assign({timeZone:"UTC"},o))}
  static route(p){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(p.name.replace(/ \(.*\)/,"")+", "+p.city+", RS")}
@@ -275,21 +311,89 @@ class App{
  static cost(n){return n?"$".repeat(n):"Grátis"}
  static iso(o){const d=new Date();d.setDate(d.getDate()+o);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
  static hydrate(el){Photos.hydrate(el)}
+ static empty(ic,t,x){return `<div class="empty"><span>${I(ic,34)}</span><h3>${t}</h3><p>${x}</p></div>`}
+ static distTag(p){const m=MapView.me;if(!m||!p.lat)return "";const k=MapView.dist(m.lat,m.lng,p.lat,p.lng);return `<span class="tag">${I("nav",12)} a ${k<10?k.toFixed(1).replace(".",","):Math.round(k)} km</span>`}
+ static locate(cb){try{if(!navigator.geolocation){alert("Localização indisponível.");App.S.near=false;return cb&&cb()}
+  navigator.geolocation.getCurrentPosition(q=>{MapView.me={lat:q.coords.latitude,lng:q.coords.longitude};cb&&cb()},()=>{App.S.near=false;alert("Sem permissão de localização.");cb&&cb()},{enableHighAccuracy:true,timeout:10000})}catch(e){App.S.near=false;cb&&cb()}}
+ static async shp(id){const p=ITEMS.find(x=>x.id===id);if(!p)return;const txt=`${p.name} (${p.city})\n${p.desc}\nhttps://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name.replace(/ \(.*\)/,"")+", "+p.city+", RS")}`;
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(txt);alert("Copiado!")}catch(e){prompt("Copie:",txt)}}
+static sheet(dest,label){
+  const q=encodeURIComponent,uber="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D="+q(label)+"&dropoff%5Bformatted_address%5D="+q(dest);
+  const old=$("sheet");if(old)old.remove();const s=document.createElement("div");s.id="sheet";s.className="sheet";s.dataset.act="closesheet";
+  s.innerHTML=`<div class="sh-in" data-act="noop"><h3>${I("car")} Pedir carro</h3><div class="b">Destino: <b>${esc(dest)}</b></div>
+  <div class="row" style="margin:12px 0"><a class="btn" target="_blank" rel="noopener" href="${uber}">Abrir Uber</a><a class="btn o" target="_blank" rel="noopener" href="https://99app.com/">Abrir 99</a><button class="btn o" id="cpy" data-act="copy" data-t="${esc(dest)}">Copiar destino</button></div>
+  <div class="note">O Uber abre com o destino e a sua localização como partida: confira no app. No 99, cole o destino copiado. A disponibilidade de motoristas varia, principalmente em horários de pico e em viagens longas, como do aeroporto. Se não achar carro, peça um táxi.</div>
+  <p style="margin-top:12px"><button class="chip" data-act="closesheet">Fechar</button></p></div>`;document.body.appendChild(s)}
+ static flightCard(){const V=Store.get("voo",{}),r=[["in","Chegada"],["out","Saída"]].filter(([k])=>V[k]&&(V[k].num||V[k].time)).map(([k,l])=>{const v=V[k];return `<div class="b"><b>${l}:</b> ${v.num?esc(v.num)+" · ":""}${v.date?App.fmt(v.date,{day:"numeric",month:"short"})+" ":""}${v.time||""} (${v.ap||"POA"})</div>`});
+  return r.length?`<div class="card" data-act="quick" data-t="voo" style="cursor:pointer"><h3>${I("plane")} Seus voos</h3>${r.join("")}</div>`:""}
+ static fcalc(v,dir){if(!v.time)return null;const [h,m]=v.time.split(":").map(Number),ap=AP[v.ap]||AP.POA;let t=h*60+m;const k=(+v.buf||0)+ap.d+(+v.mg||0);t+=dir==="in"?k:-k;
+  const shift=Math.floor(t/1440);t=((t%1440)+1440)%1440;return {hm:String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"),shift}}
+ static fres(v,dir){
+  const ap=AP[v.ap]||AP.POA,c=App.fcalc(v,dir),hotel=Store.get("hotel",""),q=encodeURIComponent;let o="";
+  if(c){const sh=c.shift>0?"dia seguinte · ":c.shift<0?"dia anterior · ":"";
+   o+=`<div class="card"><h3>${I("cal")} ${dir==="in"?"Previsão de chegada ao hotel":"Saia da serra até"}</h3><div class="cnt" style="font-size:46px;color:var(--gr)">${c.hm}</div><div class="note">${sh}${dir==="in"?`pouso ${v.time} + ${v.buf} min de desembarque + ${ap.t} de estrada (${v.ap}) + ${v.mg} min de margem`:`voo ${v.time} − ${v.buf} min no aeroporto − ${ap.t} de estrada (${v.ap}) − ${v.mg} min de margem`}. Tempos estimados: ajuste a margem se houver chuva, neblina ou trânsito.</div></div>`}
+  else o+=`<div class="card"><div class="note">Informe o horário do voo para calcular.</div></div>`;
+  if(v.num)o+=`<div class="card"><h3>${I("plane")} Acompanhar o voo ${esc(v.num)}</h3><div class="row"><a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q("voo "+v.num+" status")}">Ver status</a><a class="btn o s" target="_blank" rel="noopener" href="https://www.flightradar24.com/data/flights/${q(v.num.toLowerCase())}">Mapa do voo</a></div><div class="note">Os links abrem consultas externas. O app não mostra voos em tempo real.</div></div>`;
+  const dest=dir==="in"?hotel:ap.q;
+  o+=`<div class="card"><h3>${I("car")} ${dir==="in"?"Do aeroporto ao hotel":"Do hotel ao aeroporto"}</h3><div class="row">${dest?`<button class="btn s" data-act="ridex" data-d="${esc(dest)}" data-l="${esc(dir==="in"?"Hotel":ap.n)}">${I("car")} Pedir carro</button>`:'<span class="note">Informe o hotel acima para pedir o carro.</span>'}<a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${q(dir==="in"?(hotel||"Gramado, RS"):ap.q)}">${I("nav")} Rota</a><a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q("painel de voos "+ap.n)}">Voos do aeroporto</a></div></div>`;
+  return o}
+ static fsave(){const dir=App.S.fdir,V=Store.get("voo",{}),g=id=>$(id).value;
+  const v={num:g("fn").replace(/\s+/g,"").toUpperCase(),date:g("fd"),time:g("ft"),ap:g("fa"),buf:+g("fb"),mg:+g("fm")};
+  V[dir]=v;Store.set("voo",V);Store.set("hotel",g("fh").trim());$("fres").innerHTML=App.fres(v,dir)}
+ static renderVoos(){
+  const dir=App.S.fdir,V=Store.get("voo",{}),v=Object.assign({num:"",date:"",time:"",ap:"POA",buf:dir==="in"?45:120,mg:30},V[dir]||{}),hotel=Store.get("hotel","");
+  const opt=(a,c)=>a.map(([x,t])=>`<option value="${x}"${String(c)===String(x)?" selected":""}>${t}</option>`).join("");
+  const info=[["Porto Alegre · Salgado Filho (POA)",["cerca de 115 a 120 km","~2 h de estrada"],["O maior aeroporto do estado: mais voos e, em geral, passagens mais baratas.","Ônibus passam pelo aeroporto (confirme horários e preços), além de transfer compartilhado ou privativo, carro alugado, táxi e Uber."]],
+   ["Caxias do Sul · Hugo Cantergiani (CXJ)",["cerca de 65 a 70 km","~1 h de estrada"],["O mais próximo de Gramado, mas com menos voos. Guias citam voos diretos de São Paulo (Congonhas) e Campinas (Viracopos): confirme na sua data.","As passagens costumam ser mais caras. No inverno, a neblina pode fechar o aeroporto e desviar voos para Porto Alegre.","Para seguir viagem, em geral carro alugado, táxi/Uber ou transfer privativo."]],
+   ["Aeroporto de Canela",["aviões pequenos"],["Só recebe voos de pequeno porte, em temporadas específicas. Confira se há voo na sua data."]]];
+  $("t-voo").innerHTML=`<h2>Chegada e saída</h2><div class="row">${App.chip("Chegada à serra","fdir",{v:"in"},dir==="in")}${App.chip("Saída da serra","fdir",{v:"out"},dir==="out")}</div>
+  <div class="card"><h3>${I("plane")} Seu voo de ${dir==="in"?"chegada":"saída"}</h3>
+  <div class="row"><label>Número do voo<input id="fn" data-f placeholder="Ex.: AD4567" value="${esc(v.num)}" style="width:140px;text-transform:uppercase"></label><label>Data<input id="fd" data-f type="date" value="${v.date}"></label><label>${dir==="in"?"Horário do pouso":"Horário da decolagem"}<input id="ft" data-f type="time" value="${v.time}"></label></div>
+  <div class="row" style="margin-top:10px"><label>Aeroporto<select id="fa" data-f>${opt([["POA","Porto Alegre (POA)"],["CXJ","Caxias do Sul (CXJ)"]],v.ap)}</select></label>
+  <label>${dir==="in"?"Desembarque e bagagem":"Chegar ao aeroporto"}<select id="fb" data-f>${opt(dir==="in"?[[30,"30 min"],[45,"45 min"],[60,"1 h"],[90,"1h30"]]:[[60,"1 h antes"],[90,"1h30 antes"],[120,"2 h antes"],[150,"2h30 antes"]],v.buf)}</select></label>
+  <label>Margem de trânsito<select id="fm" data-f>${opt([[0,"nenhuma"],[30,"30 min"],[60,"1 h"]],v.mg)}</select></label></div>
+  <div class="row" style="margin-top:10px"><label style="flex:1">Hotel ou endereço na serra<input id="fh" data-f placeholder="Nome do hotel ou endereço" value="${esc(hotel)}" style="width:100%"></label></div></div>
+  <div id="fres"></div><h2>Qual aeroporto?</h2>
+  ${info.map(i=>`<div class="card"><h3>${I("plane")} ${i[0]}</h3><div class="row" style="margin:4px 0">${i[1].map(t=>`<span class="tag">${t}</span>`).join("")}</div>${i[2].map(t=>`<div class="b">• ${t}</div>`).join("")}</div>`).join("")}
+  <div class="card"><h3>${I("car")} Como subir a serra</h3><div class="b">• Ônibus de Porto Alegre e Caxias do Sul chegam à rodoviária de Gramado, no centro.</div><div class="b">• Transfer, carro alugado e táxi/Uber dão mais autonomia.</div><div class="b">• Em dias de chuva forte ou neblina, saia com folga.</div><div class="note">Distâncias e tempos são aproximados. Confirme horários, voos e preços antes de viajar.</div></div>`;
+  $("fres").innerHTML=App.fres(v,dir);document.querySelectorAll("#t-voo [data-f]").forEach(e=>{e.oninput=App.fsave;e.onchange=App.fsave})}
+static eventsSorted(){const cur=new Date().getMonth()+1;return EVT.map(e=>{const on=e.m.includes(cur),away=on?0:Math.min(...e.m.map(m=>(m-cur+12)%12));return {...e,on,away}}).sort((a,b)=>a.away-b.away)}
+ static eventNow(){const on=App.eventsSorted().filter(e=>e.on);return on.length?`<div class="card" data-act="quick" data-t="m:eventos" style="cursor:pointer"><h3>${I("star")} Neste mês na região</h3>${on.map(e=>`<div class="b"><b>${esc(e.n)}</b> · ${esc(e.w)}</div>`).join("")}<div class="note">Toque para ver a agenda completa.</div></div>`:""}
+ static eventsHtml(){return `<div class="card"><h3>${I("cal")} Agenda de eventos</h3><div class="b">Eventos típicos do ano em Gramado e região. As datas mudam a cada edição: confirme no site oficial.</div></div>`+App.eventsSorted().map(e=>`<div class="card"><div class="evt"><h3 style="flex:1">${esc(e.n)}</h3><span class="tag">${e.on?"Neste mês":"Em "+e.away+(e.away===1?" mês":" meses")}</span></div><div class="row" style="margin:6px 0"><span class="tag">${I("cal",12)} ${esc(e.w)}</span><span class="tag">${I("pin",12)} ${esc(e.c)}</span></div><div class="b">${esc(e.d)}</div>${e.r?`<div class="note">${esc(e.r)}</div>`:""}<p style="margin-top:8px"><a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(e.n+" datas oficiais")}">${I("nav")} Ver datas oficiais</a></p></div>`).join("")}
+ static nowCard(){
+  const S=App.S,h=new Date().getHours(),w=Weather.data[0],rain=!!(w&&w[3]>=50),me=MapView.me,slot=h<11?"m":h<14?"a":h<18?"t":"n";
+  const fits=p=>{if(["Bento Gonçalves","Cambará do Sul"].includes(p.city)||p.kind==="stay")return false;
+   if(p.kind==="eat")return p.type==="cafe"?slot==="t":(slot==="a"||slot==="n");
+   if(p.type==="shop")return slot==="t"||slot==="n";return slot==="m"||slot==="t"};
+  const sc=p=>(rain?(p.cov?3:-10):0)+(me?(p.lat?-MapView.dist(me.lat,me.lng,p.lat,p.lng)/5:-2):0);
+  const L=ITEMS.filter(p=>fits(p)&&(!S.nk||p.kids)&&(!S.nb||p.cost<=1)).sort((a,b)=>sc(b)-sc(a)).slice(0,3);
+  const label={m:"Boa pedida para a manhã",a:"Hora do almoço",t:"Boa pedida para a tarde",n:"Boa pedida para a noite"}[slot];
+  const row=p=>`<div class="nw"><span class="ic">${I(TYPE[p.type][0])}</span><div style="flex:1"><b>${esc(p.name)}</b><div class="note">${label}${rain&&p.cov?" · Coberto: bom com a chuva":""}</div><div class="row"><span class="tag">${App.cost(p.cost)}</span>${App.distTag(p)}<a class="btn s" target="_blank" rel="noopener" href="${App.route(p)}">${I("nav")} Como chegar</a><button class="btn o s" data-act="ridex" data-d="${esc(p.name.replace(/ \(.*\)/,"")+", "+p.city+", RS")}" data-l="${esc(p.name)}">${I("car")}</button></div></div></div>`;
+  const xm=slot==="n"&&App.noel()&&!rain?`<div class="nw" data-act="quick" data-t="nat" style="cursor:pointer"><span class="ic">${I("tree")}</span><div style="flex:1"><b>Natal Luz: passeio pelo centro iluminado</b><div class="note">Veja dicas e noites sugeridas na aba Natal</div></div></div>`:"";
+  return `<div class="card"><h3>${I("compass")} O que fazer agora</h3><div class="row" style="margin:4px 0 2px">${App.chip(I("kid")+" Com crianças","nk",{},S.nk)}${App.chip(I("wallet")+" Econômico","nb",{},S.nb)}${me?"":App.chip(I("pin")+" Usar minha localização","nowloc",{},false)}</div>
+  <div class="note">${h<5?"Já é madrugada: sugestões para amanhã. ":""}${rain?"Chuva prevista hoje: priorizamos lugares cobertos. ":""}Confirme o horário de funcionamento antes de sair.</div>${xm}${L.length?L.map(row).join(""):App.empty("compass","Sem sugestões","Tente tirar os filtros.")}</div>`}
+ static theme(toggle){let t=Store.get("theme","auto");const sys=!!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches),f=x=>x==="auto"?(sys?"dark":"light"):x;
+  if(toggle){t=f(t)==="dark"?"light":"dark";Store.set("theme",t)}
+  const e=f(t);document.documentElement.dataset.theme=e;$("tg").innerHTML=I(e==="dark"?"sun":"moon",19)}
+ static noel(){const n=new Date(),m=n.getMonth();return m===11||(m===0&&n.getDate()<=6)}
+ static greet(){const h=new Date().getHours();return (h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+", família!"}
  static card(p){
   const [ic,tn]=TYPE[p.type],g=KIND[p.kind].g,f=App.fav.includes(p.id);
   const link=p.kind==="stay"?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", "+p.city+", RS"):App.route(p);
   return `<article class="pc"><div class="ph" style="--g1:${g[0]};--g2:${g[1]}" data-q="${esc(p.q)}"><span class="big">${I(ic,60)}</span><span class="lab">${I(ic)} ${tn}</span><button class="fav${f?" on":""}" data-act="fav" data-id="${p.id}" aria-label="Favoritar">${I("heart")}</button><h3>${esc(p.name)}</h3></div>
-  <div class="pb"><div class="row"><span class="tag">${App.cost(p.cost)}</span><span class="tag">${I("pin",12)} ${p.city}</span>${p.cov?`<span class="tag">${I("home",12)} coberto</span>`:""}${p.kids?`<span class="tag">${I("kid",12)} crianças</span>`:""}</div><div class="b">${esc(p.desc)}</div>
-  <a class="btn s" target="_blank" rel="noopener" href="${link}">${I("nav")} ${p.kind==="stay"?"Ver no mapa":"Como chegar"}</a></div></article>`}
+  <div class="pb"><div class="row"><span class="tag">${App.cost(p.cost)}</span><span class="tag">${I("pin",12)} ${p.city}</span>${App.distTag(p)}${p.cov?`<span class="tag">${I("home",12)} coberto</span>`:""}${p.kids?`<span class="tag">${I("kid",12)} crianças</span>`:""}</div><div class="b">${esc(p.desc)}</div>
+  <a class="btn s" target="_blank" rel="noopener" href="${link}">${I("nav")} ${p.kind==="stay"?"Ver no mapa":"Como chegar"}</a> <button class="btn o s" data-act="ridex" data-d="${esc(p.name.replace(/ \(.*\)/,"")+", "+p.city+", RS")}" data-l="${esc(p.name)}">${I("car")} Pedir carro</button> <button class="btn o s" data-act="shp" data-id="${p.id}" aria-label="Compartilhar">${I("share")}</button></div></article>`}
 
  static renderHome(){
   const w=Weather.data[0],n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x=new Date(n.getFullYear()+1,11,25);const d=Math.ceil((x-n)/864e5);
-  const Q=[["cal","Roteiro","rot"],["tree","Natal Luz","nat"],["kid","Crianças","kids"],["rocket","Museus","mus"],["wallet","Gastos","m:gastos"],["suit","Mala","m:mala"]];
-  $("t-home").innerHTML=`<div class="hero"><span class="moon"></span><h2>Boa viagem!</h2><p>Sua família pela Serra Gaúcha</p><div class="row" style="margin-top:14px"><span class="pill">${Weather.ic(w[4],16)} ${Math.round(w[2])}° a ${Math.round(w[1])}° hoje</span><span class="pill">${I("tree",16)} ${d===0?"Hoje é Natal!":d+" dias para o Natal"}</span></div>
-  <svg viewBox="0 0 360 96" preserveAspectRatio="none"><path d="M0 60L50 28l35 24 45-38 55 46 50-30 60 34 65-26v58H0z" fill="#ffffff14"/><path d="M0 78L60 46l40 26 50-30 60 38 55-28 95 34v8H0z" fill="#ffffff1f"/><path d="M0 92c60-14 120-6 180-10s130 6 180-2v16H0z" fill="#f7f4ee"/></svg></div>
+  const Q=[["cal","Roteiro","rot"],["tree","Natal Luz","nat"],["kid","Crianças","kids"],["rocket","Museus","mus"],["wallet","Gastos","m:gastos"],["suit","Mala","m:mala"],["plane","Voos","voo"],["star","Eventos","m:eventos"],["heart","Favoritos","m:fav"]];
+  $("t-home").innerHTML=`<div class="hero"><span class="moon"></span><h2>${App.greet()}</h2><p>${App.noel()?"Boas festas na Serra Gaúcha":"Sua família pela Serra Gaúcha"}</p><div class="row" style="margin-top:14px"><span class="pill">${Weather.ic(w[4],16)} ${Math.round(w[2])}° a ${Math.round(w[1])}° hoje</span><span class="pill">${I("tree",16)} ${d===0?"Hoje é Natal!":d+" dias para o Natal"}</span></div>
+  <svg viewBox="0 0 360 96" preserveAspectRatio="none"><path d="M0 60L50 28l35 24 45-38 55 46 50-30 60 34 65-26v58H0z" fill="#ffffff14"/><path d="M0 78L60 46l40 26 50-30 60 38 55-28 95 34v8H0z" fill="#ffffff1f"/><path d="M0 92c60-14 120-6 180-10s130 6 180-2v16H0z" style="fill:var(--bg)"/></svg></div>
   <div class="grid">${Q.map(q=>`<button class="q" data-act="quick" data-t="${q[2]}"><span>${I(q[0])}</span>${q[1]}</button>`).join("")}</div>
-  <h2>Previsão da semana</h2>${Weather.strip()}
+  ${App.nowCard()}${App.eventNow()}${App.flightCard()}<h2>Previsão da semana</h2>${Weather.strip()}
   <div class="card"><h3>${I("sun")} Hoje, o que vestir?</h3><div class="b">${w[3]>=50?"Leve capa de chuva e casaco.":w[1]>=24?"Roupa leve de dia e casaco leve à noite.":"Camadas de roupa e casaco."}</div></div>
+  <div class="card"><h3>${I("star")} Curiosidade do dia</h3><div class="b">${FACTS[Math.floor(Date.now()/864e5)%FACTS.length]}</div></div>
   <h2>Destaques</h2>${["Lago Negro","Space Adventure (Museu da NASA)","Snowland"].map(n=>App.card(byName(n))).join("")}`;
   App.hydrate($("t-home"));
  }
@@ -306,7 +410,7 @@ class App{
   Store.set("plan",App.days);
  }
  static renderRoteiro(){
-  const S=App.S,body=!App.days.length?'<div class="card">Escolha chegada e saída válidas.</div>':App.days.map((day,di)=>{
+  const S=App.S,body=!App.days.length?App.empty("cal","Escolha as datas","Informe chegada e saída para montar o roteiro."):App.days.map((day,di)=>{
    const w=Weather.on(day.d),ps=day.items.map(x=>x.p&&ITEMS.find(p=>p.id===x.p)).filter(Boolean),first=ps[0];
    const url=ps.length?"https://www.google.com/maps/dir/"+[...new Set(ps.map(p=>p.name.replace(/ \(.*\)/,"")+" "+p.city+" RS"))].map(encodeURIComponent).join("/"):"";
    const wet=w&&w[3]>=50&&ps.some(p=>!p.cov);
@@ -335,17 +439,18 @@ class App{
  static renderExplorar(){
   const S=App.S,K=[["see","Passeios"],["mus","Museus"],["eat","Comer"],["stay","Hotéis"],["kids","Crianças"]];
   $("t-exp").innerHTML=`<h2>Explorar</h2><div class="row sc">${K.map(k=>App.chip(k[1],"kind",{v:k[0]},S.kind===k[0])).join("")}</div>
-  <div class="row sc" style="margin:8px 0"><input id="q" placeholder="Buscar..." value="${esc(S.q)}" style="min-width:140px">${["Todos","$","$$","$$$"].map((c,i)=>App.chip(c,"cost",{v:i},S.cost===i)).join("")}${App.chip(I("home")+" Coberto","cov",{},S.cov)}</div>
+  <div class="row sc" style="margin:8px 0"><input id="q" placeholder="Buscar..." value="${esc(S.q)}" style="min-width:140px">${["Todos","$","$$","$$$"].map((c,i)=>App.chip(c,"cost",{v:i},S.cost===i)).join("")}${App.chip(I("home")+" Coberto","cov",{},S.cov)}${App.chip(I("pin")+" Perto de mim","near",{},S.near&&!!MapView.me)}</div>
   ${S.kind==="see"||S.kind==="mus"?`<div class="card"><h3>${I("gift")} Dicas de ingressos</h3><div class="b">• Compre online no site oficial: costuma ser mais barato e evita fila.</div><div class="b">• Pergunte por combos e desconto infantil (as regras de idade variam).</div><div class="b">• Dias úteis e horários fora do pico são mais baratos e vazios.</div></div>`:""}
   ${S.kind==="kids"?`<div class="card"><h3>${I("kid")} Dicas para famílias</h3>${KIDTIPS.map(t=>`<div class="b">• ${t}</div>`).join("")}</div>`:""}
   ${S.kind==="eat"?`<div class="card"><h3>${I("wallet")} Melhor custo-benefício</h3><div class="b">• Café colonial no lugar do jantar: mais barato e substitui uma refeição.</div><div class="b">• Evite sexta e sábado à noite no centro: filas e preços altos.</div></div>`:""}
-  <div id="exl"></div><div class="note">$ barato · $$ médio · $$$ caro. Valores mudam por temporada: confirme no site oficial. Fotos da Wikipédia/Wikimedia, ilustrativas; sem foto, mostramos uma ilustração.</div>`;
+  <div id="exl"></div><div class="note">$ barato · $$ médio · $$$ caro. Valores mudam por temporada: confirme no site oficial. Distâncias em linha reta. Fotos da Wikipédia/Wikimedia, ilustrativas; sem foto, mostramos uma ilustração.</div>`;
   $("q").oninput=e=>{App.S.q=e.target.value;App.renderList()};App.renderList();
  }
  static renderList(){
   const S=App.S,q=S.q.trim().toLowerCase();
-  const L=ITEMS.filter(p=>(S.kind==="kids"?p.kids:p.kind===S.kind)&&(!S.cost||p.cost===S.cost)&&(!S.cov||p.cov)&&(!q||(p.name+p.city+p.desc).toLowerCase().includes(q)));
-  $("exl").innerHTML=L.length?L.map(App.card).join(""):'<div class="card">Nada encontrado.</div>';App.hydrate($("exl"));
+  let L=ITEMS.filter(p=>(S.kind==="kids"?p.kids:p.kind===S.kind)&&(!S.cost||p.cost===S.cost)&&(!S.cov||p.cov)&&(!q||(p.name+p.city+p.desc).toLowerCase().includes(q)));
+  if(S.near&&MapView.me){const m=MapView.me,dd=p=>p.lat?MapView.dist(m.lat,m.lng,p.lat,p.lng):1e9;L=L.slice().sort((a,b)=>dd(a)-dd(b))}
+  $("exl").innerHTML=L.length?L.map(App.card).join(""):App.empty("compass","Nada encontrado","Tente outro filtro ou outra busca.");App.hydrate($("exl"));
  }
  static renderNatal(){
   const n=new Date();let x=new Date(n.getFullYear(),11,25);if(n>x)x=new Date(n.getFullYear()+1,11,25);const d=Math.ceil((x-n)/864e5);
@@ -356,21 +461,22 @@ class App{
   <div class="card"><h3>${I("kid")} Natal Luz com crianças</h3><div class="b">• Vá à Aldeia do Papai Noel no fim da tarde, com menos fila.</div><div class="b">• Leve lanche, água e um brinquedo para a espera.</div><div class="b">• Combine um ponto de encontro caso se percam na multidão.</div></div>`;
  }
  static renderMais(){
-  const S=App.S,M=[["gastos","Gastos"],["mala","Mala"],["diario","Diário"],["uteis","Úteis"],["fav","Favoritos"],["offline","Offline"]];let c="";
-  if(S.more==="gastos"){
+  const S=App.S,M=[["eventos","Eventos"],["gastos","Gastos"],["mala","Mala"],["diario","Diário"],["uteis","Úteis"],["fav","Favoritos"],["offline","Offline"]];let c="";
+  if(S.more==="eventos"){c=App.eventsHtml()}
+  else if(S.more==="gastos"){
    const E=Store.get("exp",[]),lim=Store.get("lim",0),tot=E.reduce((s,e)=>s+e.v,0),by={};E.forEach(e=>by[e.c]=(by[e.c]||0)+e.v);
    c=`<div class="card"><h3>${I("wallet")} Gastos da viagem</h3><div class="row" style="margin:8px 0"><label>Orçamento R$ <input id="lim" type="number" inputmode="decimal" value="${lim||""}" style="width:120px"></label><button class="btn s" data-act="lim" style="align-self:flex-end">Salvar</button></div>
    <div class="b"><b>Total: R$ ${tot.toFixed(2)}</b>${lim?` · restam R$ ${(lim-tot).toFixed(2)}`:""}</div>${lim?`<div class="bar"><i style="width:${Math.min(100,tot/lim*100)}%;${tot>lim?"background:var(--ac)":""}"></i></div>`:""}
    ${Object.entries(by).map(([k,v])=>`<div class="note">${k}: R$ ${v.toFixed(2)}</div>`).join("")}</div>
    <div class="card"><div class="row"><input id="ed" placeholder="Descrição" style="flex:1;min-width:120px"><input id="ev" type="number" inputmode="decimal" placeholder="R$" style="width:90px"><select id="ec">${CATS.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn s" data-act="addexp">${I("plus")}</button></div>
-   ${E.map((e,i)=>`<div class="ex"><span>${esc(e.d)} <em class="note">${e.c}</em></span><b>R$ ${e.v.toFixed(2)}</b><button class="chip" data-act="delexp" data-i="${i}">${I("trash")}</button></div>`).join("")}</div>`}
+   ${E.length?"":App.empty("wallet","Nenhum gasto ainda","Anote os gastos da viagem e acompanhe o orçamento.")}${E.map((e,i)=>`<div class="ex"><span>${esc(e.d)} <em class="note">${e.c}</em></span><b>R$ ${e.v.toFixed(2)}</b><button class="chip" data-act="delexp" data-i="${i}">${I("trash")}</button></div>`).join("")}</div>`}
   else if(S.more==="mala"){
    const B=Store.get("bag",BAG.map(t=>({t,k:0})));
    c=`<div class="card"><h3>${I("suit")} Checklist da mala</h3>${B.map((b,i)=>`<div class="chk${b.k?" on":""}" data-act="tbag" data-i="${i}">${I(b.k?"check":"box",22)}<span>${esc(b.t)}</span></div>`).join("")}<div class="row" style="margin-top:8px"><input id="nb" placeholder="Novo item" style="flex:1"><button class="btn s" data-act="addbag">${I("plus")}</button></div></div>`}
   else if(S.more==="diario"){
    const D=Store.get("dia",[]);
    c=`<div class="card"><h3>${I("book")} Diário da viagem</h3><textarea id="dt" placeholder="Como foi o dia?"></textarea><div class="row" style="margin-top:8px"><label class="chip" style="flex-direction:row">${I("cam")} Foto<input id="df" type="file" accept="image/*" hidden></label><button class="btn s" data-act="adddia">${I("plus")} Salvar</button><span class="note" id="dn"></span></div></div>
-   ${D.map((e,i)=>`<div class="card diary"><div class="row"><b style="flex:1">${e.d}</b><button class="chip" data-act="deldia" data-i="${i}">${I("trash")}</button></div><div class="b">${esc(e.t)}</div>${e.p?`<img src="${e.p}" alt="">`:""}</div>`).join("")}`}
+   ${D.length?"":App.empty("book","Diário vazio","Registre o que mais marcou o dia, com ou sem foto.")}${D.map((e,i)=>`<div class="card diary"><div class="row"><b style="flex:1">${e.d}</b><button class="chip" data-act="deldia" data-i="${i}">${I("trash")}</button></div><div class="b">${esc(e.t)}</div>${e.p?`<img src="${e.p}" alt="">`:""}</div>`).join("")}`}
   else if(S.more==="uteis"){
    c=`<div class="card"><h3>${I("phone")} Telefones úteis</h3>${[["Polícia Militar","190"],["SAMU","192"],["Bombeiros","193"],["Defesa Civil","199"]].map(t=>`<div class="ex"><span>${t[0]}</span><a class="btn s" href="tel:${t[1]}">${I("phone")} ${t[1]}</a></div>`).join("")}</div>
    <div class="card"><h3>${I("warn")} Dicas de segurança</h3><div class="b">• Estradas da serra têm neblina: dirija devagar.</div><div class="b">• Guarde documentos e valores no hotel.</div><div class="b">• Confira o tempo antes de passeios ao ar livre.</div></div>
@@ -379,7 +485,7 @@ class App{
    c=`<div class="card"><h3>${I("wifioff")} Modo offline</h3><div class="b">Roteiro, gastos, mala, diário e favoritos já ficam salvos no aparelho. Para ver as fotos e a previsão sem internet, baixe agora com Wi-Fi.</div>
    <div class="b">Fotos guardadas: <b id="pc">...</b></div><div class="bar"><i id="pb" style="width:0"></i></div><p><button class="btn" data-act="dl">${I("download")} Baixar fotos e previsão</button></p><div class="note" id="dlt"></div></div>`;
    Photos.count().then(n=>{const e=$("pc");if(e)e.textContent=n})}
-  else{const F=ITEMS.filter(p=>App.fav.includes(p.id));c=F.length?F.map(App.card).join(""):`<div class="card">Toque no ${I("heart")} de um lugar para salvar aqui.</div>`}
+  else{const F=ITEMS.filter(p=>App.fav.includes(p.id));c=F.length?F.map(App.card).join(""):App.empty("heart","Nenhum favorito ainda","Toque no coração de um lugar para salvar aqui.")}
   $("t-more").innerHTML=`<h2>Mais</h2><div class="row sc">${M.map(m=>App.chip(m[1],"more",{v:m[0]},S.more===m[0])).join("")}</div>${c}`;App.hydrate($("t-more"));
  }
  static async download(){
@@ -392,7 +498,7 @@ class App{
 
  static go(t){
   App.S.tab=t;document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({home:App.renderHome,rot:App.renderRoteiro,exp:App.renderExplorar,nat:App.renderNatal,map:()=>MapView.render(),more:App.renderMais})[t]();scrollTo(0,0);
+  ({home:App.renderHome,rot:App.renderRoteiro,exp:App.renderExplorar,nat:App.renderNatal,voo:App.renderVoos,map:()=>MapView.render(),more:App.renderMais})[t]();scrollTo(0,0);
  }
  static act(a,d){
   const S=App.S;
@@ -406,6 +512,17 @@ class App{
   if(a==="rm")return App.edit(+d.di,x=>x.items.splice(+d.ii,1));
   if(a==="addform"){S.add=+d.di;return App.renderRoteiro()}
   if(a==="addit"){const id=$("as").value,txt=$("at").value.trim(),pl=ITEMS.find(p=>p.id===id);if(!pl&&!txt)return;S.add=-1;return App.edit(+d.di,x=>x.items.push({s:+$("asl").value,t:txt||pl.name,p:id||null}))}
+  if(a==="noop")return;
+  if(a==="nk"){S.nk=!S.nk;return App.renderHome()}
+  if(a==="nb"){S.nb=!S.nb;return App.renderHome()}
+  if(a==="nowloc")return App.locate(()=>App.renderHome());
+  if(a==="closesheet"){const s=$("sheet");if(s)s.remove();return}
+  if(a==="ridex")return App.sheet(d.d,d.l);
+  if(a==="copy"){const b=$("cpy");try{navigator.clipboard.writeText(d.t).then(()=>{if(b)b.textContent="Copiado!"})}catch(e){prompt("Copie o destino:",d.t)}return}
+  if(a==="fdir"){S.fdir=d.v;return App.renderVoos()}
+  if(a==="near"){S.near=!S.near;if(S.near&&!MapView.me)return App.locate(()=>App.renderExplorar());return App.renderExplorar()}
+  if(a==="shp")return App.shp(d.id);
+  if(a==="theme")return App.theme(true);
   if(a==="kind"){S.kind=d.v;return App.renderExplorar()}
   if(a==="cost"){S.cost=+d.v;return App.renderExplorar()}
   if(a==="cov"){S.cov=!S.cov;return App.renderExplorar()}
@@ -427,13 +544,14 @@ class App{
   }
  }
  static init(){
-  Icons.mount();
+  Icons.mount();App.theme(false);
   for(let i=0;i<16;i++){const s=document.createElement("span");s.className="sn";s.textContent="❄";s.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*8}s`;$("splash").appendChild(s)}
   const hide=()=>{$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),700)};$("go").onclick=hide;setTimeout(hide,3500);
-  const T=[["home","home","Início"],["rot","cal","Roteiro"],["exp","compass","Explorar"],["nat","tree","Natal"],["map","map","Mapa"],["more","dots","Mais"]];
+  const T=[["home","home","Início"],["rot","cal","Roteiro"],["exp","compass","Explorar"],["nat","tree","Natal"],["voo","plane","Voos"],["map","map","Mapa"],["more","dots","Mais"]];
   $("nav").innerHTML=T.map(t=>`<button data-t="${t[0]}">${I(t[1])}${t[2]}</button>`).join("");
   $("nav").onclick=e=>{const b=e.target.closest("button");if(b)App.go(b.dataset.t)};
   document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t)App.act(t.dataset.act,t.dataset)});
+  if(App.noel()){document.body.classList.add("noel");for(let i=0;i<12;i++){const f=document.createElement("span");f.className="fl";f.textContent="❄";f.style.cssText=`left:${Math.random()*100}%;font-size:${9+Math.random()*10}px;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*14}s`;document.body.appendChild(f)}}
   addEventListener("online",App.net);addEventListener("offline",App.net);App.net();
   const S=App.S;S.d1=Store.get("d1",App.iso(0));S.d2=Store.get("d2",App.iso(3));
   if(S.d1<App.iso(0)){S.d1=App.iso(0);S.d2=App.iso(3)}

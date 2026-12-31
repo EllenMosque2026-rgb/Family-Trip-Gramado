@@ -1,0 +1,124 @@
+[
+ {
+  "id": "temporal-20261230",
+  "d": "2026-12-30",
+  "sev": "alerta",
+  "tag": "temporal",
+  "until": "2027-01-05",
+  "src": "Jornal Digital Canela",
+  "u": "https://jornaldigitalcanela.com.br/forte-temporal-atinge-canela-gramado-e-regiao-das-hortensias-e-provoca-danos-na-tarde-desta-quarta-feira/",
+  "t": "Temporal causa estragos em Gramado e Canela",
+  "s": "O temporal da tarde de 30/12 derrubou árvores, destelhou casas, danificou fachadas e deixou bairros sem energia. Uma araucária chegou a bloquear a ligação entre Gramado e Canela. O Inmet manteve alerta de tempestade até as 23h59. Nas primeiras informações, não havia vítimas nas duas cidades.",
+  "i18n": {
+   "en": {
+    "t": "Storm causes damage in Gramado and Canela",
+    "s": "The storm on the afternoon of Dec 30 knocked down trees, tore off roofs, damaged facades and left neighborhoods without power. A large araucaria even blocked the road between Gramado and Canela. Inmet kept a storm alert until 11:59 pm. According to early reports, there were no victims in the two cities."
+   },
+   "es": {
+    "t": "Temporal causa estragos en Gramado y Canela",
+    "s": "El temporal de la tarde del 30/12 derribó árboles, destechó casas, dañó fachadas y dejó barrios sin energía. Una araucaria llegó a bloquear la ruta entre Gramado y Canela. El Inmet mantuvo la alerta de tormenta hasta las 23:59. Según las primeras informaciones, no había víctimas en las dos ciudades."
+   }
+  }
+ },
+ {
+  "id": "natal-luz-20261230",
+  "d": "2026-12-30",
+  "sev": "alerta",
+  "tag": "natal",
+  "until": "2027-01-05",
+  "src": "SCC10",
+  "u": "https://scc10.com.br/cotidiano/mais-de-20-mil-pessoas-sao-afetadas-por-temporal-no-rs-gramado-cancela-atracoes-do-natal-luz/",
+  "t": "Natal Luz: decoração danificada e atrações canceladas",
+  "s": "Parte da decoração de Natal foi derrubada pelo vento, inclusive diante da Igreja Matriz São Pedro, e atrações do Natal Luz foram canceladas. Confirme a programação antes de ir.",
+  "i18n": {
+   "en": {
+    "t": "Natal Luz: damaged decorations and canceled attractions",
+    "s": "Part of the Christmas decorations was knocked down by the wind, including in front of São Pedro Mother Church, and some Natal Luz attractions were canceled. Confirm the schedule before you go."
+   },
+   "es": {
+    "t": "Natal Luz: decoración dañada y atracciones canceladas",
+    "s": "Parte de la decoración navideña fue derribada por el viento, incluso frente a la Iglesia Matriz São Pedro, y se cancelaron atracciones de Natal Luz. Confirma la programación antes de ir."
+   }
+  }
+ },
+ {
+  "id": "deslizamento-20261231",
+  "d": "2026-12-31",
+  "sev": "aviso",
+  "until": "2027-01-03",
+  "src": "Defesa Civil RS, via Khanlist",
+  "u": "https://khanlist.com/story/temporais-atingem-63-cidades-gachas-e-provocam-estragos-em-1f7a0e4d",
+  "t": "Risco moderado de deslizamentos em Gramado",
+  "s": "A Defesa Civil do RS emitiu alerta de risco moderado de deslizamentos de terra em Gramado e orienta evitar áreas de risco. A previsão para o Réveillon é de céu encoberto, com possibilidade de chuvisco à noite.",
+  "i18n": {
+   "en": {
+    "t": "Moderate landslide risk in Gramado",
+    "s": "RS Civil Defense issued a moderate landslide risk alert for Gramado and advises avoiding risk areas. The New Year's Eve forecast is overcast, with a chance of drizzle at night."
+   },
+   "es": {
+    "t": "Riesgo moderado de deslizamientos en Gramado",
+    "s": "La Defensa Civil de RS emitió una alerta de riesgo moderado de deslizamientos de tierra en Gramado y recomienda evitar áreas de riesgo. El pronóstico para Fin de Año es de cielo cubierto, con posibilidad de llovizna por la noche."
+   }
+  }
+ },
+ {
+  "id": "rs235-20261230",
+  "d": "2026-12-30",
+  "sev": "aviso",
+  "until": "2027-01-03",
+  "src": "Portal da Folha",
+  "u": "https://portaldafolha.com.br/2026/12/30/temporal-provoca-estragos-em-canela-e-gramado-alerta-vermelho-segue-ate-a-meia-noite/",
+  "t": "RS-235 entre Gramado e Canela: trânsito afetado",
+  "s": "A rodovia chegou a ficar bloqueada por árvores caídas, inclusive no trecho em direção a São Francisco de Paula. Se for dirigir, confira as condições antes de sair e redobre a atenção.",
+  "i18n": {
+   "en": {
+    "t": "RS-235 between Gramado and Canela: traffic affected",
+    "s": "The highway was blocked at times by fallen trees, including the stretch toward São Francisco de Paula. If you are driving, check conditions before leaving and take extra care."
+   },
+   "es": {
+    "t": "RS-235 entre Gramado y Canela: tránsito afectado",
+    "s": "La ruta llegó a quedar bloqueada por árboles caídos, incluso en el tramo hacia São Francisco de Paula. Si vas a conducir, consulta las condiciones antes de salir y extrema la atención."
+   }
+  }
+ },
+ {
+  "id": "atracoes-20261230",
+  "d": "2026-12-30",
+  "sev": "info",
+  "until": "2027-01-10",
+  "src": "Jornal Digital Canela",
+  "u": "https://jornaldigitalcanela.com.br/forte-temporal-atinge-canela-gramado-e-regiao-das-hortensias-e-provoca-danos-na-tarde-desta-quarta-feira/",
+  "t": "Atrações nas áreas atingidas: confirme antes de ir",
+  "s": "Em Canela, as regiões do Caracol e do Mundo a Vapor estão entre as mais afetadas. Em Gramado, os maiores estragos foram no centro, na Estrada Velha e no bairro Moura. Ligue ou confira o site das atrações antes de ir.",
+  "i18n": {
+   "en": {
+    "t": "Attractions in affected areas: confirm before you go",
+    "s": "In Canela, the Caracol area and the surroundings of Mundo a Vapor are among the hardest hit. In Gramado, the worst damage was downtown, on Estrada Velha and in the Moura neighborhood. Call or check the attractions' websites before going."
+   },
+   "es": {
+    "t": "Atracciones en las zonas afectadas: confirma antes de ir",
+    "s": "En Canela, las zonas del Caracol y de los alrededores del Mundo a Vapor están entre las más afectadas. En Gramado, los mayores daños fueron en el centro, la Estrada Velha y el barrio Moura. Llama o consulta el sitio de las atracciones antes de ir."
+   }
+  }
+ },
+ {
+  "id": "rs-balanco-20261230",
+  "d": "2026-12-30",
+  "sev": "info",
+  "until": "2027-01-10",
+  "src": "SCC10",
+  "u": "https://scc10.com.br/cotidiano/mais-de-20-mil-pessoas-sao-afetadas-por-temporal-no-rs-gramado-cancela-atracoes-do-natal-luz/",
+  "t": "Temporais atingem 63 cidades do RS",
+  "s": "Balanço preliminar da Defesa Civil estadual: 63 municípios atingidos, mais de 20 mil pessoas afetadas e duas mortes no estado, com rajadas acima de 100 km/h. Em Gramado, a Defesa Civil disponibilizou lonas para quem teve a casa destelhada.",
+  "i18n": {
+   "en": {
+    "t": "Storms hit 63 cities in Rio Grande do Sul",
+    "s": "Preliminary state Civil Defense toll: 63 municipalities hit, over 20,000 people affected and two deaths in the state, with gusts above 100 km/h. In Gramado, Civil Defense made tarps available for those whose roofs were damaged."
+   },
+   "es": {
+    "t": "Temporales afectan 63 ciudades de RS",
+    "s": "Balance preliminar de la Defensa Civil estatal: 63 municipios afectados, más de 20 mil personas damnificadas y dos muertes en el estado, con ráfagas superiores a 100 km/h. En Gramado, la Defensa Civil puso a disposición lonas para quienes tuvieron el techo dañado."
+   }
+  }
+ }
+]
